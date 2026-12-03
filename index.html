@@ -592,7 +592,7 @@ function initShelterView(){if(sv)return sv;
   const lan=makeSprite('🏮',.8);lan.position.set(2.3,3.4,-1.4);sc.add(lan);
   const w1=makeSprite('☁️',.9);w1.position.set(-2.4,2.9,-1.45);sc.add(w1);
   const food=makeSprite('🍜',.75);sc.add(food);const hands=[0,1].map(()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.2,14,12),new THREE.MeshLambertMaterial({color:'#ffd2a6'}));m.visible=false;sc.add(m);return m});
-  sv={c,r,sc,cam,hk:null,food,hands,fx:[],t:0,fxT:0,fxT2:0};return sv}
+  sv={c,r,sc,cam,hk:null,food,hands,fx:[],happy:0,t:0,fxT:0,fxT2:0};return sv}
 function svSpawn(e,x,y,z,size,vy,life){const s=makeSprite(e,size);s.position.set(x,y,z);sv.sc.add(s);sv.fx.push({s,vy,vx:(Math.random()-.5)*.5,life,max:life})}
 const FOOD_T=new THREE.Vector3(0,1.42,1.2),FOOD_M=new THREE.Vector3(0,1.62,1.02);
 function tickShelter(dt){if(!sv||!sv.hk)return;sv.t+=dt;const t=sv.t,h=sv.hk,e=eating,m=e&&e.m;
@@ -608,10 +608,16 @@ function tickShelter(dt){if(!sv||!sv.hk)return;sv.t+=dt;const t=sv.t,h=sv.hk,e=e
   poseHiker(h,{sit:true,t,sw:0});
   const br=Math.sin(t*2.2)*.012;h.upper.position.y+=br;
   for(let i=0;i<2;i++){h.arms[i].rotation.x=-.8-lift*1.15;h.arms[i].rotation.z=(i?-1:1)*(.06+lift*.55)}
+  const hap=sv.happy>0;if(hap)sv.happy-=dt;const hp=chew||hap;
+  h.root.position.y=.04+Math.sin(t*3)*.015+(chew?Math.abs(Math.sin(t*13))*.05:0)+(hap?Math.abs(Math.sin(t*9))*.24:0);
+  h.root.rotation.z=hap?Math.sin(t*9)*.08:(e&&!rest?Math.sin(t*5)*.03:Math.sin(t*1.5)*.02);
+  const kk=hp?Math.sin(t*(hap?9:6))*.28:Math.sin(t*2.5)*.06;h.legs[0].rotation.x=-1.4+kk;h.legs[1].rotation.x=-1.4-kk;
+  const bl=(t%3.3)<.12,ey=hp||rest?.2:bl?.12:1.2;for(const m of h.eyeM)m.scale.y+=(ey-m.scale.y)*Math.min(1,dt*30);
+  if(hap){h.arms[1].rotation.x=0;h.arms[1].rotation.z=2.6+Math.sin(t*10)*.4}
   const cs=chew?Math.abs(Math.sin(t*13)):0;
   h.head.rotation.x=chew?Math.sin(t*13)*.05:open?-.12:0;h.head.rotation.z=rest?Math.sin(t*1.3)*.16:(chew?Math.sin(t*6.5)*.05:Math.sin(t*1.6)*.02);
   if(rest)h.head.rotation.x=.18+Math.sin(t*1.3)*.03;
-  if(h.moO)h.moO.scale.set(1.3,open?1.7:chew?.1+cs*.9:rest?.35+Math.sin(t*1.3)*.2:.01,.6);
+  if(h.moO)h.moO.scale.set(1.3,hap?1.6:open?1.7:chew?.1+cs*.9:rest?.35+Math.sin(t*1.3)*.2:.01,.6);
   for(const c of h.cheeks){if(!c.userData.b)c.userData.b=c.scale.clone();const k=1+(chew?.35*cs:open?0:0);c.scale.set(c.userData.b.x*k,c.userData.b.y*k,c.userData.b.z*k)}
   const fd=sv.food;fd.visible=!!e&&!rest&&fsc>.04;sv.hands.forEach((hd,i)=>{hd.visible=fd.visible;hd.position.set(fd.position.x+(i?.38:-.38)*(1-.25*lift),fd.position.y-.12,fd.position.z+.12)});
   if(e&&!rest){fd.position.lerpVectors(FOOD_T,FOOD_M,lift);fd.position.y+=Math.sin(t*10)*.01*chew;const sz=.75*(.55+.45*fsc);fd.scale.set(sz,sz,1)}
@@ -649,7 +655,7 @@ function eatMeal(i){const R=run,m=MEALS[i],v=mealVals(m);if(!R||state!=='shelter
   shelterMsg=`${m.e} ${m.name} ${m.rest?'쿨쿨…😴':'냠냠… 😋'}`;renderShelter()}
 function finishMeal(){const e=eating,R=run;if(!e||!R)return;eating=null;const m=e.m,v=e.v;
   R.stam=Math.min(100,R.stam+v.st);if(m.warm)R.warm=m.warm;advance(v.sec);
-  if(sv)for(let k=0;k<4;k++)svSpawn('💕',(k-1.5)*.55,2.6,.6,.45,.6,1.6);
+  if(sv){sv.happy=1.5;svSpawn('😋',.9,2.9,.8,.6,.5,1.6)}if(sv)for(let k=0;k<4;k++)svSpawn('💕',(k-1.5)*.55,2.6,.6,.45,.6,1.6);
   shelterMsg=`${m.e} ${m.name} 잘 먹었습니다!${m.warm?' 몸이 따뜻해졌어요':' 체력 +'+v.st}  (시간 ${v.sec}초 흐름)`;renderShelter();
   if(R.day<=0)exitShelter()}
 function slipMul(R){const t=R.S.slip,g=has('gaiters')?.75:1;if(t==='ice')return has('crampons')?0:(has('boots')?.6:1)*g;return (has('boots')?.4:1)*g}
@@ -899,7 +905,7 @@ function buildHiker(o,gx){
   gx=gx||{};
   const top=cget('top',o.top),pn=cget('pants',o.pants),sh=cget('shoes',o.shoes),hr=cget('hair',o.hair),sk=cget('skin',o.skin),ht=cget('hat',o.hat),ac=cget('acc',o.acc);
   const HY=.4,root=new THREE.Group(),upper=new THREE.Group();upper.position.y=HY;root.add(upper);
-  const legs=[],arms=[],cheeks=[];
+  const legs=[],arms=[],cheeks=[],eyeM=[];
   const S_=(r,c,sx,sy,sz,x,y,z,p)=>{const m=mk(new THREE.SphereGeometry(r,18,14),c);m.scale.set(sx,sy,sz);m.position.set(x,y,z);(p||root).add(m);return m};
   const puff=top.puffy?.05:0;
   // ── 다리 (짧고 통통) ──
@@ -930,12 +936,12 @@ function buildHiker(o,gx){
   S_(.5,hr.color,1.04,.95,.8,0,-.03,-.15,head);
   for(let i=0;i<5;i++){const k=Math.abs(i-2);S_(.13,hr.color,1,.75,.6,(i-2)*.16,.34-k*.04,.37-k*.06,head)}
   for(const sx of [-1,1]){
-    const e=new THREE.Mesh(new THREE.SphereGeometry(.062,14,12),mat('#2a1d1a'));e.scale.set(.9,1.25,.55);e.position.set(sx*.2,-.05,.462);head.add(e);
-    const hl=new THREE.Mesh(new THREE.SphereGeometry(.02,8,6),mat('#fff'));hl.position.set(sx*.2+.016,-.012,.488);head.add(hl);
+    const e=new THREE.Mesh(new THREE.SphereGeometry(.085,16,14),mat('#2a1d1a'));e.scale.set(.95,1.2,.55);e.position.set(sx*.2,-.04,.455);head.add(e);eyeM.push(e);const e2=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),mat('#6b4a3a'));e2.scale.set(1,1,.4);e2.position.set(sx*.2,-.075,.49);head.add(e2);const bw=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),mat(hr.color));bw.scale.set(1.6,.4,.5);bw.rotation.z=sx*.2;bw.position.set(sx*.2,.1,.47);head.add(bw);
+    const hl=new THREE.Mesh(new THREE.SphereGeometry(.03,8,6),mat('#fff'));hl.position.set(sx*.2+.025,.005,.5);head.add(hl);const hl2=new THREE.Mesh(new THREE.SphereGeometry(.014,8,6),mat('#fff'));hl2.position.set(sx*.2-.025,-.07,.505);head.add(hl2);
     cheeks.push(S_(.09,'#ff9aa8',1.35,.8,.35,sx*.32,-.15,.36,head));
     S_(.09,sk.color,.6,1,.8,sx*.53,-.06,0,head)}
   S_(.03,'#e6a38c',1,.8,.8,0,-.09,.495,head);
-  const mouth=new THREE.Mesh(new THREE.TorusGeometry(.05,.012,6,14,Math.PI),mat('#9a4a45'));mouth.rotation.z=Math.PI;mouth.position.set(0,-.145,.478);head.add(mouth);const moO=S_(.055,'#7a2f35',1,.01,.5,0,-.15,.476,head);
+  const mouth=new THREE.Mesh(new THREE.TorusGeometry(.075,.014,6,16,Math.PI),mat('#9a4a45'));mouth.rotation.z=Math.PI;mouth.position.set(0,-.12,.478);head.add(mouth);const moO=S_(.055,'#7a2f35',1,.01,.5,0,-.17,.476,head);
   const hg=makeHat(ht);hg.position.set(0,.16,0);hg.scale.setScalar(2.3);head.add(hg);
   if(gx.lamp){const l=new THREE.Mesh(new THREE.BoxGeometry(.14,.1,.07),mat('#fdd835'));l.position.set(0,.4,.44);l.rotation.x=-.5;head.add(l)}
   // ── 소품 ──
@@ -967,7 +973,7 @@ function buildHiker(o,gx){
   if(gx.binos){const g=new THREE.Group();for(const sx of [-1,1]){const c=mk(new THREE.CylinderGeometry(.045,.052,.15,10),'#263238');c.rotation.x=Math.PI/2;c.position.x=sx*.06;g.add(c)}g.position.set(0,.28,.36);upper.add(g)}
   if(gx.camera){const c=mk(new THREE.BoxGeometry(.16,.11,.08),'#37474f');c.position.set(.22,.1,.35);upper.add(c);const ln=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.03,10),mat('#90caf9'));ln.rotation.x=Math.PI/2;ln.position.set(.22,.1,.4);upper.add(ln)}
   root.scale.setScalar(HIKER_S);
-  return {root,upper,head,legs,arms,hy:HY,moO,cheeks};
+  return {root,upper,head,legs,arms,hy:HY,moO,cheeks,eyeM,mouth};
 }
 function poseHiker(h,s){
   const sw=s.sw||0;
@@ -1530,7 +1536,7 @@ function initPreview(){if(pv)return pv;
   sc.add(new THREE.HemisphereLight(0xffffff,0x887766,.9));const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(3,5,4);sc.add(dl);
   const disc=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,.06,32),new THREE.MeshLambertMaterial({color:0x7cb36b}));disc.position.y=-.03;sc.add(disc);
   pv={c,r,sc,cam,hk:null};return pv}
-function rebuildPreview(){initPreview();if(pv.hk)pv.sc.remove(pv.hk.root);pv.hk=buildHiker(save.outfit,gearOpts());pv.sc.add(pv.hk.root)}
+function rebuildPreview(){initPreview();if(pv.hk)pv.sc.remove(pv.hk.root);pv.hk=buildHiker(Object.assign({},save.outfit,ui.try||{}),gearOpts());pv.sc.add(pv.hk.root)}
 function tickPreview(dt){if(!pv||!pv.hk)return;pv.hk.root.rotation.y+=dt*.7;pv.hk.root.scale.setScalar(HIKER_S);
   poseHiker(pv.hk,{sw:Math.sin(gt*3)*.15,t:gt});pv.r.render(pv.sc,pv.cam)}
 
@@ -1688,13 +1694,13 @@ function wardrobeTab(){
   const sf=ui.sf||'all';
   const flt=[['all','전체 🌈'],...SEASON_KEYS.map(k=>[k,SEASONS[k].icon+' '+SEASONS[k].name])].map(([k,n])=>`<div class="sbtn ${sf===k?'on':''}" style="background:#ff8fab;font-size:12px;padding:4px 2px" data-sf="${k}">${n}</div>`).join('');
   const list=CLOTHES[ui.cat].filter(c=>sf==='all'||(c.ss||'psfw').includes(SPS[sf]));
-  const items=list.map(c=>{const own=cOwned(c),eq=save.outfit[ui.cat]===c.id;
+  const items=list.map(c=>{const own=cOwned(c),eq=save.outfit[ui.cat]===c.id,tr=(ui.try||{})[ui.cat]===c.id;
     const sw=c.color?`<span class="sw" style="background:${c.color}"></span>`:'<span class="sw">🚫</span>';
     const btn=eq?'<button class="btn sm alt" disabled>착용 중 ✓</button>':own?`<button class="btn sm" data-ceq="${c.id}">입기</button>`:`<button class="btn sm" data-cbuy="${c.id}" ${save.money<c.price?'disabled':''}>${won(c.price)} 구매</button>`;
     const se=(c.ss||'psfw').length>=4?'<span>🌈 사계절</span>':SEASON_KEYS.filter(k=>(c.ss||'').includes(SPS[k])).map(k=>`<span>${SEASONS[k].icon}</span>`).join('');
     const rs=c.res?Object.keys(c.res).map(k=>`<span class="g">${RES_NAMES[k]} -${Math.round((1-c.res[k])*100)}%</span>`).join(''):'';
-    return `<div class="item" style="align-items:center">${sw}<div class="in"><b>${c.name}</b>${c.brand?`<div class="brand">${c.brand}</div>`:''}<div class="tags">${se}${rs}</div><div class="pr">${c.price?won(c.price):'기본 제공'}</div>${btn}</div></div>`}).join('')||'<div class="note">이 계절에 어울리는 아이템이 없어요</div>';
-  return `<div style="display:flex;gap:14px"><div id="pvwrap" style="width:270px;flex:none"></div><div style="flex:1;min-width:0"><div class="note">💰 <b>${won(save.money)}</b> — 옷은 구매권 없이 <b>돈만 있으면</b> 살 수 있어요. 비 오는 날엔 🌧 우비·장화, 눈보라엔 🧥 롱패딩·부츠가 체력을 아껴줘요!<br><small>※ 브랜드는 모두 게임 속 가상의 브랜드예요.</small></div><div class="seasons" style="flex-wrap:wrap;gap:5px">${tabs}</div><div class="seasons" style="gap:5px">${flt}</div><div class="grid2">${items}</div></div></div>`}
+    return `<div class="item" style="align-items:center">${sw}<div class="in"><b>${c.name}</b>${c.brand?`<div class="brand">${c.brand}</div>`:''}<div class="tags">${se}${rs}</div><div class="pr">${c.price?won(c.price):'기본 제공'}</div>${btn}${eq?'':`<button class="btn sm alt" data-ctry="${c.id}">${tr?'👀 입어보는 중':'👀 입어보기'}</button>`}</div></div>`}).join('')||'<div class="note">이 계절에 어울리는 아이템이 없어요</div>';
+  return `<div style="display:flex;gap:14px"><div id="pvwrap" style="width:270px;flex:none"></div><div style="flex:1;min-width:0"><div class="note">💰 <b>${won(save.money)}</b> — 옷은 <b>👀 입어보기</b>로 먼저 입어보고 마음에 들면 사세요! 비 오는 날엔 🌧 우비·장화, 눈보라엔 🧥 롱패딩·부츠가 체력을 아껴줘요!<br><small>※ 브랜드는 모두 게임 속 가상의 브랜드예요.</small></div><div class="seasons" style="flex-wrap:wrap;gap:5px">${tabs}</div><div class="seasons" style="gap:5px">${flt}</div><div class="grid2">${items}</div></div></div>`}
 function mapTab(){
   const S=SEASONS[ui.season];
   const sb=SEASON_KEYS.map(k=>`<div class="sbtn ${ui.season===k?'on':''}" style="background:${SEASONS[k].c2}" data-season="${k}">${SEASONS[k].icon} ${SEASONS[k].name}</div>`).join('');
@@ -1743,12 +1749,13 @@ function helpTab(){return `<div class="help">
 <div class="mb"><button class="btn alt" data-reset="1">저장 데이터 초기화</button></div></div>`}
 
 menu.addEventListener('click',e=>{
-  const t=e.target.closest('[data-tab],[data-season],[data-start],[data-buy],[data-reset],[data-cat],[data-ceq],[data-cbuy],[data-sf]');if(!t)return;
+  const t=e.target.closest('[data-tab],[data-season],[data-start],[data-buy],[data-reset],[data-cat],[data-ceq],[data-cbuy],[data-ctry],[data-sf]');if(!t)return;
   if(t.dataset.sf){ui.sf=t.dataset.sf;renderMenu()}
   else if(t.dataset.cat){ui.cat=t.dataset.cat;renderMenu()}
-  else if(t.dataset.ceq){save.outfit[ui.cat]=t.dataset.ceq;persist();renderMenu()}
-  else if(t.dataset.cbuy){const c=cget(ui.cat,t.dataset.cbuy);if(!cOwned(c)&&save.money>=c.price){save.money-=c.price;save.wardrobe[c.id]=1;save.outfit[ui.cat]=c.id;persist();sfx('buy');renderMenu()}}
-  else if(t.dataset.tab){ui.tab=t.dataset.tab;renderMenu()}
+  else if(t.dataset.ceq){save.outfit[ui.cat]=t.dataset.ceq;if(ui.try)delete ui.try[ui.cat];persist();renderMenu()}
+  else if(t.dataset.ctry){ui.try=ui.try||{};if(ui.try[ui.cat]===t.dataset.ctry)delete ui.try[ui.cat];else ui.try[ui.cat]=t.dataset.ctry;sfx('buy');renderMenu()}
+  else if(t.dataset.cbuy){const c=cget(ui.cat,t.dataset.cbuy);if(!cOwned(c)&&save.money>=c.price){save.money-=c.price;save.wardrobe[c.id]=1;save.outfit[ui.cat]=c.id;if(ui.try)delete ui.try[ui.cat];persist();sfx('buy');renderMenu()}}
+  else if(t.dataset.tab){ui.tab=t.dataset.tab;ui.try={};renderMenu()}
   else if(t.dataset.season){ui.season=t.dataset.season;renderMenu()}
   else if(t.dataset.start){startRun(MAPS.find(m=>mapKey(m)===t.dataset.start))}
   else if(t.dataset.buy){const g=gearById[t.dataset.buy];if(!has(g.id)&&save.tickets>0&&save.money>=g.price){save.tickets--;save.money-=g.price;save.owned[g.id]=1;persist();sfx('buy');renderMenu();const c=document.getElementById('content');c.scrollTop=0}}
