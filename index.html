@@ -63,7 +63,47 @@ kbd{background:#eef;border:1px solid #aab;border-radius:4px;padding:0 5px;font-s
 .mb{display:flex;gap:8px;margin-top:12px;justify-content:flex-end}
 #touch{position:absolute;inset:0;pointer-events:none}
 #touch .tb{position:absolute;pointer-events:auto;width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.6);font-size:26px;display:flex;align-items:center;justify-content:center}
+/* ===== 귀여운 테마 ===== */
+body,.btn,.tab,.logo,.stats,.sbtn,button,.badge{font-family:'Jua','Gowun Dodum','Malgun Gothic','Apple SD Gothic Neo',sans-serif}
+#menu{background:radial-gradient(circle at 12% 8%,rgba(255,255,255,.4),transparent 38%),radial-gradient(circle at 90% 90%,rgba(255,255,255,.22),transparent 40%),linear-gradient(160deg,var(--c1,#4a90c2),var(--c2,#2a5d8a))}
+#top{background:rgba(255,255,255,.2);backdrop-filter:blur(4px)}
+.logo{font-size:25px;text-shadow:0 2px 0 rgba(0,0,0,.18);font-weight:400}
+.stats span{background:rgba(255,255,255,.92);color:#5a4a6a;box-shadow:0 2px 0 rgba(0,0,0,.12);font-weight:400}
+.tab{border-radius:16px 16px 0 0;background:rgba(255,255,255,.35);font-weight:400;font-size:15px}
+.tab.on{background:#fffaf2}
+#content{background:#fffaf2;border-radius:0 20px 20px 20px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.sbtn{border-radius:999px;font-weight:400;font-size:16px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.card,.item,.sp{border-radius:20px;border:3px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.1),0 6px 14px rgba(0,0,0,.08)}
+.card{border-top:8px solid var(--dc)}
+.card h3{font-weight:400;font-size:20px}
+.badge{border-radius:999px;font-weight:400;padding:2px 11px}
+.btn{border-radius:999px;font-weight:400;font-size:15px;box-shadow:0 3px 0 rgba(0,0,0,.22);padding:9px 18px}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
+.btn.sm{padding:5px 12px;font-size:13px}
+.mis{background:#fff1c9;border-radius:14px;font-weight:400}
+.note{background:#e8f4ff;border-radius:16px;font-weight:400}
+.chip{border-radius:999px}
+.stars{color:#ffb300;letter-spacing:1px;font-size:14px}
+.stars i{font-style:normal;color:#d7ccc8}
+.brand{font-size:11px;color:#8a7a9a}
+.tags{display:flex;flex-wrap:wrap;gap:3px}.tags span{font-size:10.5px;background:#eef5e9;color:#476;border-radius:999px;padding:1px 7px}
+.tags span.g{background:#d9f2dd;color:#1b6b27}
+#mbox{border-radius:26px;border:4px solid #fff}
+#mbox h2{font-weight:400}
+#shelter{background:linear-gradient(#ffe7bd 0,#ffcf8a 46%,#b87a4a 46%,#8d5a35 100%);opacity:0;transition:opacity .38s ease;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+#shelter.show{opacity:1}
+#shelter .hut{font-size:50px;margin-top:2px;line-height:1.1;text-shadow:0 4px 0 rgba(0,0,0,.12);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+#shelter h2{font-weight:400;color:#6a3d1c;font-size:22px;text-shadow:0 2px 0 rgba(255,255,255,.7)}
+.steam{position:absolute;font-size:30px;opacity:0;animation:steam 3s linear infinite}
+@keyframes steam{0%{opacity:0;transform:translateY(0)}30%{opacity:.8}100%{opacity:0;transform:translateY(-70px) scale(1.5)}}
+.sbar{width:300px;height:16px;border-radius:9px;background:rgba(0,0,0,.2);overflow:hidden;border:2px solid #fff}
+.sbar i{display:block;height:100%;background:linear-gradient(90deg,#ff8a65,#ffd54f,#81c784);border-radius:9px;transition:width .4s}
+.meals{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;width:850px;margin-top:4px}
+.meal{background:#fffaf2;border-radius:16px;border:3px solid #fff;padding:5px 9px;display:flex;gap:9px;align-items:center;color:#4a3a2a;box-shadow:0 4px 0 rgba(0,0,0,.16)}
+.meal .e{font-size:30px}.meal b{font-weight:400;font-size:15px}.meal small{display:block;font-size:11px;color:#7a6a5a}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 </head>
 <body>
 <div id="stage">
@@ -73,11 +113,13 @@ kbd{background:#eef;border:1px solid #aab;border-radius:4px;padding:0 5px;font-s
     <div class="tb" data-k="left" style="left:14px;bottom:14px">◀</div>
     <div class="tb" data-k="right" style="left:100px;bottom:14px">▶</div>
     <div class="tb" data-k="down" style="left:57px;bottom:96px;width:60px;height:60px;font-size:20px">🪑</div>
+    <div class="tb" data-k="enter" style="right:186px;bottom:14px;font-size:18px">🏠</div>
     <div class="tb" data-k="run" style="right:100px;bottom:14px;font-size:18px">달리기</div>
     <div class="tb" data-k="jump" style="right:14px;bottom:14px;font-size:18px">점프</div>
   </div>
   <div id="menu" class="screen"></div>
   <div id="modal" class="screen hidden"><div id="mbox"></div></div>
+  <div id="shelter" class="screen hidden"></div>
 </div>
 <script src="lib/three.min.js"></script>
 <script>
@@ -90,7 +132,7 @@ const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 const stage=document.getElementById('stage');
 function fit(){const k=Math.min(innerWidth/W,innerHeight/H);stage.style.transform=`scale(${k})`;stage.style.left=((innerWidth-W*k)/2)+'px';stage.style.top=((innerHeight-H*k)/2)+'px';}
 addEventListener('resize',fit);fit();
-const EMOJI='"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
+const EMOJI='"Jua","Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
 const won=n=>'₩'+Math.round(n).toLocaleString();
 
 /* ---------- 난수 ---------- */
@@ -100,41 +142,58 @@ const rr_=(a,b)=>a+Math.random()*(b-a);
 
 /* ---------- 계절 ---------- */
 const SEASONS={
-  spring:{name:'봄',icon:'🌸',c1:'#f5a3c4',c2:'#6fb36a',sky:['#a9dcff','#fde9f1'],far:'#b9a9d0',mid:'#92bf88',ground:'#6aa84a',top:'#8fd06a',under:'#4d8a35',trees:['#f7a8c3','#fbc9da','#ef86a9','#ffffff'],trunk:'#6b4a35',hazard:'wind',slip:'mud',slipName:'진흙길',gear:['boots','poles']},
-  summer:{name:'여름',icon:'☀️',c1:'#4fc3f7',c2:'#2e8b57',sky:['#56b9f5','#d7f1ff'],far:'#6b92a6',mid:'#3f8f5a',ground:'#2f7d3a',top:'#4cae52',under:'#1f5c2a',trees:['#2e7d32','#388e3c','#1b5e20','#43a047'],trunk:'#4e342e',hazard:'rain',slip:'wet',slipName:'젖은 바위',gear:['poncho','boots']},
-  fall:{name:'가을',icon:'🍁',c1:'#f6a35a',c2:'#a8432a',sky:['#f7c07c','#fde9cc'],far:'#a2786b',mid:'#c4703c',ground:'#8d5b2a',top:'#d08a34',under:'#6d4420',trees:['#e53935','#fb8c00','#fdd835','#bf360c'],trunk:'#5d4037',hazard:'chill',slip:'leaf',slipName:'낙엽길',gear:['jacket','boots']},
-  winter:{name:'겨울',icon:'❄️',c1:'#8fb3e0',c2:'#4f6f9a',sky:['#93abc9','#eaf1f8'],far:'#9aaac2',mid:'#c8d4e4',ground:'#e9f0f7',top:'#ffffff',under:'#c3d0df',trees:['#2f5d50','#3b6f60','#274f44'],trunk:'#4e342e',hazard:'blizzard',slip:'ice',slipName:'빙판',gear:['jacket','crampons']}
+  spring:{name:'봄',icon:'🌸',c1:'#f5a3c4',c2:'#6fb36a',sky:['#a9dcff','#fde9f1'],far:'#b9a9d0',mid:'#92bf88',ground:'#6aa84a',top:'#8fd06a',under:'#4d8a35',trees:['#f7a8c3','#fbc9da','#ef86a9','#ffffff'],trunk:'#6b4a35',hazard:'wind',slip:'mud',slipName:'진흙길',gear:['boots','poles','gloves']},
+  summer:{name:'여름',icon:'☀️',c1:'#4fc3f7',c2:'#2e8b57',sky:['#56b9f5','#d7f1ff'],far:'#6b92a6',mid:'#3f8f5a',ground:'#2f7d3a',top:'#4cae52',under:'#1f5c2a',trees:['#2e7d32','#388e3c','#1b5e20','#43a047'],trunk:'#4e342e',hazard:'rain',slip:'wet',slipName:'젖은 바위',gear:['poncho','fan','boots']},
+  fall:{name:'가을',icon:'🍁',c1:'#f6a35a',c2:'#a8432a',sky:['#f7c07c','#fde9cc'],far:'#a2786b',mid:'#c4703c',ground:'#8d5b2a',top:'#d08a34',under:'#6d4420',trees:['#e53935','#fb8c00','#fdd835','#bf360c'],trunk:'#5d4037',hazard:'chill',slip:'leaf',slipName:'낙엽길',gear:['jacket','hotpack','boots']},
+  winter:{name:'겨울',icon:'❄️',c1:'#8fb3e0',c2:'#4f6f9a',sky:['#93abc9','#eaf1f8'],far:'#9aaac2',mid:'#c8d4e4',ground:'#e9f0f7',top:'#ffffff',under:'#c3d0df',trees:['#2f5d50','#3b6f60','#274f44'],trunk:'#4e342e',hazard:'blizzard',slip:'ice',slipName:'빙판',gear:['jacket','crampons','hotpack']}
 };
 const SEASON_KEYS=['spring','summer','fall','winter'];
 
 /* ---------- 난이도 ---------- */
 const DIFF={
-  easy:{label:'하',color:'#43a047',len:14000,slope:.22,vr:.12,maxS:.5,rocks:.55,fall:0,slip:.3,wInt:[34,50],wDur:10,drain:1,day:290,rm:1,animals:7,trash:.9,coins:1,lost:1,sig:.35,tiger:.03},
-  mid:{label:'중',color:'#fb8c00',len:22000,slope:.30,vr:.15,maxS:.62,rocks:.9,fall:12,slip:.45,wInt:[26,38],wDur:12,drain:1.15,day:410,rm:1.6,animals:9,trash:1,coins:1,lost:2,sig:.7,tiger:.05},
-  hard:{label:'상',color:'#e53935',len:30000,slope:.40,vr:.18,maxS:.75,rocks:1.3,fall:7,slip:.6,wInt:[20,30],wDur:14,drain:1.3,day:660,rm:2.4,animals:11,trash:1.05,coins:1.1,lost:2,sig:1,tiger:.08}
+  easy:{label:'하',color:'#43a047',len:14000,slope:.22,vr:.12,maxS:.5,rocks:.55,fall:0,slip:.3,wInt:[34,50],wDur:8,drain:1,day:330,rm:1,animals:7,trash:.9,coins:1,lost:1,sig:.35,tiger:.03,wMul:.85,lg:.3,th:.05,pd:.5},
+  mid:{label:'중',color:'#fb8c00',len:22000,slope:.30,vr:.15,maxS:.62,rocks:.9,fall:12,slip:.45,wInt:[26,38],wDur:9,drain:1.15,day:600,rm:1.6,animals:9,trash:1,coins:1,lost:2,sig:.7,tiger:.05,wMul:1.1,lg:.5,th:.25,pd:.7},
+  hard:{label:'상',color:'#e53935',len:30000,slope:.40,vr:.18,maxS:.75,rocks:1.3,fall:7,slip:.6,wInt:[20,30],wDur:10.5,drain:1.3,day:1050,rm:2.4,animals:11,trash:1.05,coins:1.1,lost:2,sig:1,tiger:.08,wMul:1.45,lg:.8,th:.5,pd:.9}
 };
 const DIFF_KEYS=['easy','mid','hard'];
+const FALLS=[0,0,12,8.5,6.5],ROLLS=[0,0,15,11,8];
+/* 코스 레벨(1~5)에 따라 하/중/상 사이를 부드럽게 보간 → 산마다 난이도가 모두 달라요 */
+function levelD(m){const lv=m.lv||1,lo=lv<=3?DIFF.easy:DIFF.mid,hi=lv<=3?DIFF.mid:DIFF.hard,t=lv<=3?(lv-1)/2:(lv-3)/2,o=Object.assign({},DIFF[m.diff]);
+  for(const k in lo){if(typeof lo[k]==='number')o[k]=lo[k]+(hi[k]-lo[k])*t;else if(Array.isArray(lo[k]))o[k]=lo[k].map((v,i)=>v+(hi[k][i]-v)*t)}
+  o.fall=FALLS[lv-1];o.roll=ROLLS[lv-1];o.animals=Math.round(o.animals);o.lost=Math.round(o.lost);o.len=Math.round(o.len/100)*100;o.stars=lv;return o}
 
 /* ---------- 산(국립공원) ---------- */
 const MAPS=[
- {season:'spring',diff:'easy',mtn:'bukhan',name:'북한산',park:'북한산국립공원',peak:'백운대',top:836,start:120,desc:'서울 도심 속 화강암 봉우리. 진달래 핀 능선을 따라 가볍게 시작해요.',mission:{type:'trash',n:6}},
- {season:'spring',diff:'mid',mtn:'sobaek',name:'소백산',park:'소백산국립공원',peak:'비로봉',top:1439,start:520,desc:'철쭉이 물드는 초원 능선. 붉은여우 복원지로 유명해요.',mission:{type:'species',n:4}},
- {season:'spring',diff:'hard',mtn:'jiri',name:'지리산',park:'지리산국립공원',peak:'천왕봉',top:1915,start:420,desc:'내륙 최고봉. 끝없는 능선과 급경사, 반달가슴곰이 사는 땅.',mission:{type:'lost',n:2}},
- {season:'summer',diff:'easy',mtn:'gyeryong',name:'계룡산',park:'계룡산국립공원',peak:'천황봉',top:845,start:100,desc:'울창한 숲과 시원한 계곡. 여름 산행 입문 코스예요.',mission:{type:'money',n:3000}},
- {season:'summer',diff:'mid',mtn:'odae',name:'오대산',park:'오대산국립공원',peak:'비로봉',top:1563,start:680,desc:'전나무 숲길이 깊은 산. 소나기가 잦으니 우비를 챙기세요.',mission:{type:'trash',n:10}},
- {season:'summer',diff:'hard',mtn:'woraksan',name:'월악산',park:'월악산국립공원',peak:'영봉',top:1097,start:250,desc:'충주호를 굽어보는 거친 암릉. 낙석과 바위 구간 주의!',mission:{type:'safe'}},
- {season:'fall',diff:'easy',mtn:'naejang',name:'내장산',park:'내장산국립공원',peak:'신선봉',top:763,start:90,desc:'단풍터널로 유명한 가을 명산. 붉게 물든 길을 걸어요.',mission:{type:'species',n:3}},
- {season:'fall',diff:'mid',mtn:'chiak',name:'치악산',park:'치악산국립공원',peak:'비로봉',top:1288,start:350,desc:'가파른 오르막으로 악명 높은 산. 낙엽 쌓인 길은 미끄러워요.',mission:{type:'lost',n:1}},
- {season:'fall',diff:'hard',mtn:'seorak',name:'설악산',park:'설악산국립공원',peak:'대청봉',top:1708,start:800,desc:'울긋불긋 단풍의 정점. 산양이 사는 험준한 대청봉 코스.',mission:{type:'time',n:400}},
- {season:'winter',diff:'easy',mtn:'taebaek',name:'태백산',park:'태백산국립공원',peak:'장군봉',top:1567,start:900,desc:'완만한 눈꽃 산행의 대표 코스. 설경을 즐기며 천천히.',mission:{type:'trash',n:6}},
- {season:'winter',diff:'mid',mtn:'deogyu',name:'덕유산',park:'덕유산국립공원',peak:'향적봉',top:1614,start:700,desc:'상고대와 눈꽃이 핀 설산 능선. 눈보라가 몰아쳐요.',mission:{type:'species',n:4}},
- {season:'winter',diff:'hard',mtn:'halla',name:'한라산',park:'한라산국립공원',peak:'백록담',top:1947,start:750,desc:'남한 최고봉의 설산. 긴 설원과 혹독한 눈보라가 기다려요.',mission:{type:'money',n:22000}}
+ // ───── 봄 ─────
+ {season:'spring',diff:'easy',lv:1,mtn:'bukhan',name:'북한산',park:'북한산국립공원',peak:'백운대',top:836,start:120,desc:'서울 도심 속 화강암 봉우리. 진달래 핀 능선을 따라 가볍게 시작해요.',mission:{type:'trash',n:6}},
+ {season:'spring',diff:'easy',lv:2,mtn:'byeonsan',name:'변산반도',park:'변산반도국립공원',peak:'관음봉',top:424,start:30,desc:'서해가 내려다보이는 아기자기한 산길. 직소폭포와 봄꽃이 반겨요.',mission:{type:'money',n:2500}},
+ {season:'spring',diff:'mid',lv:3,mtn:'wolchul',name:'월출산',park:'월출산국립공원',peak:'천황봉',top:809,start:40,desc:'바위 봉우리가 불쑥 솟은 호남의 금강산. 구름다리를 건너요.',mission:{type:'species',n:3}},
+ {season:'spring',diff:'mid',lv:4,mtn:'sobaek',name:'소백산',park:'소백산국립공원',peak:'비로봉',top:1439,start:520,desc:'철쭉이 물드는 초원 능선. 붉은여우 복원지로 유명해요.',mission:{type:'species',n:4}},
+ {season:'spring',diff:'hard',lv:5,mtn:'jiri',name:'지리산',park:'지리산국립공원',peak:'천왕봉',top:1915,start:420,desc:'내륙 최고봉. 끝없는 능선과 급경사, 반달가슴곰이 사는 땅.',mission:{type:'lost',n:2}},
+ // ───── 여름 ─────
+ {season:'summer',diff:'easy',lv:1,mtn:'gyeryong',name:'계룡산',park:'계룡산국립공원',peak:'천황봉',top:845,start:100,desc:'울창한 숲과 시원한 계곡. 여름 산행 입문 코스예요.',mission:{type:'money',n:3000}},
+ {season:'summer',diff:'easy',lv:2,mtn:'juwang',name:'주왕산',park:'주왕산국립공원',peak:'주봉',top:720,start:200,desc:'병풍 같은 기암절벽과 폭포. 소나기 내리는 계곡길이 매력이에요.',mission:{type:'lost',n:1}},
+ {season:'summer',diff:'mid',lv:3,mtn:'hallyeo',name:'한려해상',park:'한려해상국립공원',peak:'금산 정상',top:681,start:30,desc:'푸른 남해가 펼쳐지는 바다 위의 산. 습한 바람과 소나기를 조심해요.',mission:{type:'trash',n:8}},
+ {season:'summer',diff:'mid',lv:4,mtn:'gaya',name:'가야산',park:'가야산국립공원',peak:'상왕봉',top:1430,start:650,desc:'해인사를 품은 암봉 능선. 안개와 소나기가 잦아요.',mission:{type:'species',n:4}},
+ {season:'summer',diff:'hard',lv:5,mtn:'woraksan',name:'월악산',park:'월악산국립공원',peak:'영봉',top:1097,start:250,desc:'충주호를 굽어보는 거친 암릉. 낙석과 바위 구간 주의!',mission:{type:'safe'}},
+ // ───── 가을 ─────
+ {season:'fall',diff:'easy',lv:1,mtn:'naejang',name:'내장산',park:'내장산국립공원',peak:'신선봉',top:763,start:90,desc:'단풍터널로 유명한 가을 명산. 붉게 물든 길을 걸어요.',mission:{type:'species',n:3}},
+ {season:'fall',diff:'easy',lv:2,mtn:'mudeung',name:'무등산',park:'무등산국립공원',peak:'천왕봉',top:1187,start:330,desc:'억새와 주상절리 병풍. 황금빛 가을 능선을 걸어요.',mission:{type:'money',n:4000}},
+ {season:'fall',diff:'mid',lv:3,mtn:'songni',name:'속리산',park:'속리산국립공원',peak:'천왕봉',top:1058,start:300,desc:'문장대로 오르는 단풍 산길. 낙엽이 쌓여 미끄러워요.',mission:{type:'trash',n:9}},
+ {season:'fall',diff:'mid',lv:4,mtn:'chiak',name:'치악산',park:'치악산국립공원',peak:'비로봉',top:1288,start:350,desc:'가파른 오르막으로 악명 높은 산. 낙엽 쌓인 길은 미끄러워요.',mission:{type:'lost',n:2}},
+ {season:'fall',diff:'hard',lv:5,mtn:'seorak',name:'설악산',park:'설악산국립공원',peak:'대청봉',top:1708,start:800,desc:'울긋불긋 단풍의 정점. 산양이 사는 험준한 대청봉 코스.',mission:{type:'time',n:400}},
+ // ───── 겨울 ─────
+ {season:'winter',diff:'easy',lv:1,mtn:'taebaek',name:'태백산',park:'태백산국립공원',peak:'장군봉',top:1567,start:900,desc:'완만한 눈꽃 산행의 대표 코스. 설경을 즐기며 천천히.',mission:{type:'trash',n:6}},
+ {season:'winter',diff:'easy',lv:2,mtn:'gyeongju',name:'경주',park:'경주국립공원',peak:'토함산',top:745,start:80,desc:'천년 고도의 눈 덮인 산길. 석굴암 가는 길이 포근해요.',mission:{type:'species',n:3}},
+ {season:'winter',diff:'mid',lv:3,mtn:'odae',name:'오대산',park:'오대산국립공원',peak:'비로봉',top:1563,start:680,desc:'눈이 소복한 전나무 숲길. 산양을 만날지도 몰라요.',mission:{type:'trash',n:10}},
+ {season:'winter',diff:'mid',lv:4,mtn:'deogyu',name:'덕유산',park:'덕유산국립공원',peak:'향적봉',top:1614,start:700,desc:'상고대와 눈꽃이 핀 설산 능선. 눈보라가 몰아쳐요.',mission:{type:'species',n:4}},
+ {season:'winter',diff:'hard',lv:5,mtn:'halla',name:'한라산',park:'한라산국립공원',peak:'백록담',top:1947,start:750,desc:'남한 최고봉의 설산. 긴 설원과 혹독한 눈보라가 기다려요.',mission:{type:'money',n:22000}}
 ];
-const mapKey=m=>m.season+'_'+m.diff;
+const mapKey=m=>m.mtn;
 function missionText(ms){switch(ms.type){
   case 'trash':return `쓰레기 ${ms.n}개를 분리수거함에 버리기`;
   case 'lost':return `분실물 ${ms.n}개를 주인에게 돌려주기`;
-  case 'species':return `야생동물 ${ms.n}종 발견하기`;
+  case 'species':return `야생동물 ${ms.n}종을 클릭해서 발견하기`;
   case 'money':return `바닥에서 ${won(ms.n)} 주워 모으기`;
   case 'safe':return '장애물·낙석에 한 번도 안 부딪히고 정상 등정';
   case 'time':return `${Math.floor(ms.n/60)}분 ${ms.n%60}초 안에 정상 등정`;}}
@@ -142,91 +201,150 @@ function missionText(ms){switch(ms.type){
 /* ---------- 장비 ---------- */
 const GEAR=[
  {id:'boots',name:'등산화',icon:'🥾',price:15000,desc:'미끄러운 구간(진흙·젖은 바위·낙엽·빙판)에서 미끄러짐 감소. 오르막 속도 +8%'},
- {id:'poles',name:'등산 스틱',icon:'🦯',price:12000,desc:'오르막 스태미나 소모 -25%. 봄바람에 덜 밀려요.'},
+ {id:'poles',name:'등산 스틱',icon:'🦯',price:12000,desc:'오르막 체력 소모 -25%. 봄바람에 덜 밀려요.'},
  {id:'pack',name:'대형 배낭',icon:'🎒',price:10000,desc:'쓰레기 가방 용량 +5 (5→10개)'},
  {id:'tongs',name:'쓰레기 집게',icon:'🥢',price:6000,desc:'줍는 범위 확대, 쓰레기 수거 보상 +20%'},
- {id:'jacket',name:'보온 재킷',icon:'🧥',price:25000,desc:'가을 찬바람 무효, 겨울 눈보라 피해 대폭 감소'},
- {id:'poncho',name:'우비',icon:'☔',price:8000,desc:'여름 소나기에도 스태미나·속도 감소 없음'},
+ {id:'jacket',name:'보온 재킷',icon:'🧥',price:25000,desc:'찬바람·눈보라로 닳는 체력 -40%'},
+ {id:'poncho',name:'우비 세트',icon:'☔',price:8000,desc:'소나기로 닳는 체력 -40%'},
  {id:'crampons',name:'아이젠',icon:'⛓️',price:20000,desc:'빙판에서 미끄러지지 않아요. (겨울 필수)'},
- {id:'binos',name:'쌍안경',icon:'🔭',price:18000,desc:'야생동물 발견 반경 2배'},
+ {id:'binos',name:'쌍안경',icon:'🔭',price:18000,desc:'멀리 있는 동물도 🔍 표시로 찾을 수 있어요 (탐지 거리 약 1.7배)'},
  {id:'camera',name:'카메라',icon:'📷',price:22000,desc:'야생동물 발견 포인트 +50%'},
- {id:'bottle',name:'보온병',icon:'🍵',price:7000,desc:'휴식 시 스태미나 회복 +30%'},
+ {id:'bottle',name:'보온병',icon:'🍵',price:7000,desc:'앉아서 쉴 때·쉼터 휴식 때 체력 회복 +30%'},
  {id:'lamp',name:'헤드랜턴',icon:'🔦',price:12000,desc:'일몰까지 남은 시간 +60초'},
- {id:'gloves',name:'방한 장갑',icon:'🧤',price:9000,desc:'악천후(바람·소나기·찬바람·눈보라)로 인한 체력 소모 -25%'},
+ {id:'gloves',name:'방한 장갑',icon:'🧤',price:9000,desc:'모든 날씨로 닳는 체력 -12%'},
  {id:'gaiters',name:'각반(스패츠)',icon:'🧦',price:9000,desc:'진흙·젖은 바위·낙엽·빙판에서 미끄러짐 추가 -25%'},
  {id:'snack',name:'간식 주머니',icon:'🥜',price:8000,desc:'길에서 주운 간식·물의 체력 회복량 +50%'},
- {id:'map',name:'등산 지도',icon:'🗺️',price:10000,desc:'아래 지도에 쓰레기·동전·분실물 위치가 표시돼요'}
+ {id:'map',name:'등산 지도',icon:'🗺️',price:10000,desc:'아래 지도에 쓰레기·동전·분실물 위치가 표시돼요'},
+ {id:'hotpack',name:'핫팩',icon:'🔥',price:6000,desc:'모든 날씨로 닳는 체력 -20%'},
+ {id:'fan',name:'휴대용 선풍기',icon:'🌀',price:7000,desc:'소나기 속에서도 쾌적! 소나기로 닳는 체력 -25%'},
+ {id:'lunchbox',name:'보온 도시락통',icon:'🍱',price:9000,desc:'쉼터 식사 회복량 +25%, 식사 시간 -20%'},
+ {id:'bait',name:'도토리 먹이',icon:'🌰',price:8000,desc:'동물이 덜 경계해서 도망치는 거리 -35%'},
+ {id:'insure',name:'산악 보험',icon:'🛡️',price:30000,desc:'체력이 바닥나 구조대·헬기가 출동했을 때 구조비 50% 할인'}
 ];
 const gearById=Object.fromEntries(GEAR.map(g=>[g.id,g]));
 
 /* ---------- 옷장 (돈으로 구매, 자유롭게 갈아입기) ---------- */
+/* brand: 가상의 아웃도어 브랜드 · ss: 어울리는 계절(p봄 s여름 f가을 w겨울) · res: 날씨별 체력 소모 배율(작을수록 튼튼) */
+const _c=(id,name,price,brand,ss,o)=>Object.assign({id,name,price,brand,ss},o||{});
 const CLOTHES={
  hat:[
-  {id:'hat_cap',name:'초록 등산모',price:0,color:'#2e7d32',style:'cap'},
-  {id:'hat_none',name:'모자 없음',price:0,style:'none'},
-  {id:'hat_bucket',name:'베이지 벙거지',price:3000,color:'#d9c9a0',style:'bucket'},
-  {id:'hat_beanie',name:'빨간 비니',price:4000,color:'#d32f2f',style:'beanie'},
-  {id:'hat_visor',name:'핑크 선캡',price:4000,color:'#f48fb1',style:'cap'},
-  {id:'hat_straw',name:'밀짚모자',price:5000,color:'#e8c872',style:'straw'},
-  {id:'hat_helmet',name:'노란 안전모',price:6000,color:'#fdd835',style:'helmet'},
-  {id:'hat_cowboy',name:'카우보이 모자',price:6000,color:'#a1744a',style:'cowboy'},
-  {id:'hat_bear',name:'곰돌이 비니',price:7000,color:'#8d6e63',style:'bear'},
-  {id:'hat_bunny',name:'토끼 머리띠',price:6000,color:'#ffffff',style:'bunny'},
-  {id:'hat_flower',name:'꽃 화관',price:7000,color:'#ff80ab',style:'flower'}],
+  _c('hat_cap','초록 등산모',0,'산들바람','psf',{color:'#2e7d32',style:'cap'}),
+  _c('hat_none','모자 없음',0,'','psfw',{style:'none'}),
+  _c('hat_bucket','베이지 벙거지',3000,'산들바람','ps',{color:'#d9c9a0',style:'bucket'}),
+  _c('hat_beanie','빨간 비니',4000,'포레스트원','fw',{color:'#d32f2f',style:'beanie',res:{chill:.9,blizzard:.92}}),
+  _c('hat_visor','핑크 선캡',4000,'아웃라운드','ps',{color:'#f48fb1',style:'cap'}),
+  _c('hat_straw','밀짚모자',5000,'산들바람','ps',{color:'#e8c872',style:'straw'}),
+  _c('hat_helmet','노란 안전모',6000,'하이캠프','psfw',{color:'#fdd835',style:'helmet'}),
+  _c('hat_cowboy','카우보이 모자',6000,'하이캠프','psf',{color:'#a1744a',style:'cowboy'}),
+  _c('hat_bear','곰돌이 비니',7000,'구름','fw',{color:'#8d6e63',style:'bear',res:{chill:.9,blizzard:.92}}),
+  _c('hat_bunny','토끼 머리띠',6000,'구름','ps',{color:'#ffffff',style:'bunny'}),
+  _c('hat_flower','꽃 화관',7000,'구름','ps',{color:'#ff80ab',style:'flower'}),
+  _c('hat_trapper','털모자(귀덮개)',8000,'노스리지','w',{color:'#8d6e63',style:'trapper',res:{chill:.85,blizzard:.85}}),
+  _c('hat_rain','노란 방수모',5000,'트레일무브','s',{color:'#ffd600',style:'bucket',res:{rain:.85}}),
+  _c('hat_safari','사파리 모자',5000,'하이캠프','ps',{color:'#c9b37e',style:'bucket'}),
+  _c('hat_visor2','하얀 바이저',3500,'아웃라운드','s',{color:'#ffffff',style:'visor'}),
+  _c('hat_band','땀 머리띠',2500,'트레일무브','psf',{color:'#ef5350',style:'band'}),
+  _c('hat_beanie2','노랑 방울 비니',4500,'포레스트원','fw',{color:'#ffca28',style:'beanie',res:{chill:.9,blizzard:.92}}),
+  _c('hat_beret','베레모',5000,'구름','pf',{color:'#b71c1c',style:'beret'}),
+  _c('hat_crown','반짝 왕관',9000,'구름','psfw',{color:'#ffca28',style:'crown'}),
+  _c('hat_cat','고양이 귀 모자',6500,'구름','psfw',{color:'#ffcc80',style:'cat'}),
+  _c('hat_panda','판다 비니',7500,'구름','fw',{color:'#ffffff',style:'panda',res:{chill:.9,blizzard:.92}}),
+  _c('hat_sun','챙 넓은 햇빛모자',4500,'아웃라운드','ps',{color:'#9ccc65',style:'straw'})],
  top:[
-  {id:'top_blue',name:'파란 티셔츠',price:0,color:'#1e88e5',acc:'#0d47a1'},
-  {id:'top_check',name:'체크 셔츠',price:7000,color:'#b5483a',acc:'#2d2d2d'},
-  {id:'top_red',name:'빨간 등산재킷',price:8000,color:'#d32f2f',acc:'#ffffff'},
-  {id:'top_pink',name:'핑크 플리스',price:9000,color:'#f06292',acc:'#ad1457'},
-  {id:'top_khaki',name:'카키 아웃도어',price:10000,color:'#7d8b4a',acc:'#4e5a2a'},
-  {id:'top_orange',name:'주황 방풍복',price:11000,color:'#ff7043',acc:'#bf360c'},
-  {id:'top_neon',name:'형광 바람막이',price:12000,color:'#c6ff00',acc:'#37474f'},
-  {id:'top_black',name:'검정 롱패딩',price:15000,color:'#263238',acc:'#90a4ae',puffy:true},
-  {id:'top_mint',name:'민트 맨투맨',price:7000,color:'#4dd0c4',acc:'#00897b'},
-  {id:'top_yellow',name:'노랑 후리스',price:9000,color:'#ffd54f',acc:'#f57f17'},
-  {id:'top_purple',name:'보라 후드',price:10000,color:'#9575cd',acc:'#4527a0'},
-  {id:'top_white',name:'하얀 패딩',price:15000,color:'#f5f7fa',acc:'#90a4ae',puffy:true}],
+  _c('top_blue','파란 티셔츠',0,'산들바람','psf',{color:'#1e88e5',acc:'#0d47a1'}),
+  _c('top_check','체크 셔츠',7000,'포레스트원','pf',{color:'#b5483a',acc:'#2d2d2d'}),
+  _c('top_red','빨간 등산재킷',8000,'블랙파인','pf',{color:'#d32f2f',acc:'#ffffff',res:{wind:.9,chill:.85}}),
+  _c('top_pink','핑크 플리스',9000,'아웃라운드','pf',{color:'#f06292',acc:'#ad1457',res:{chill:.8}}),
+  _c('top_khaki','카키 아웃도어',10000,'하이캠프','pf',{color:'#7d8b4a',acc:'#4e5a2a',res:{wind:.9}}),
+  _c('top_orange','주황 방풍복',11000,'블랙파인','pf',{color:'#ff7043',acc:'#bf360c',res:{wind:.7,chill:.85}}),
+  _c('top_neon','형광 바람막이',12000,'트레일무브','pf',{color:'#c6ff00',acc:'#37474f',hood:1,res:{wind:.6,chill:.85}}),
+  _c('top_black','검정 롱패딩',15000,'노스리지','w',{color:'#263238',acc:'#90a4ae',puffy:true,coat:1,res:{chill:.6,blizzard:.6}}),
+  _c('top_mint','민트 맨투맨',7000,'산들바람','psf',{color:'#4dd0c4',acc:'#00897b'}),
+  _c('top_yellow','노랑 후리스',9000,'아웃라운드','pf',{color:'#ffd54f',acc:'#f57f17',res:{chill:.8}}),
+  _c('top_purple','보라 후드',10000,'구름','pf',{color:'#9575cd',acc:'#4527a0',hood:1,res:{chill:.9}}),
+  _c('top_white','하얀 패딩',15000,'노스리지','w',{color:'#f5f7fa',acc:'#90a4ae',puffy:true,res:{chill:.65,blizzard:.65}}),
+  _c('top_fieldjk','야상 점퍼',14000,'하이캠프','pf',{color:'#6b7a45',acc:'#3d4527',hood:1,res:{wind:.75,chill:.7}}),
+  _c('top_parka','카키 롱 야상',18000,'하이캠프','fw',{color:'#59633a',acc:'#2f3620',coat:1,hood:1,res:{chill:.65,blizzard:.75}}),
+  _c('top_rainy','노란 우비',6000,'트레일무브','s',{color:'#ffd600',acc:'#f9a825',cape:1,hood:1,res:{rain:.45}}),
+  _c('top_rainclear','투명 비옷',4000,'산들바람','s',{color:'#cfe9ff',acc:'#90caf9',cape:1,res:{rain:.55}}),
+  _c('top_rainblue','파랑 우의',7000,'블랙파인','s',{color:'#1976d2',acc:'#0d47a1',cape:1,hood:1,res:{rain:.45}}),
+  _c('top_gtx','방수 재킷',20000,'노스리지','psf',{color:'#00897b',acc:'#004d40',hood:1,res:{rain:.5,wind:.8,chill:.85}}),
+  _c('top_cool','쿨링 반팔티',5000,'트레일무브','s',{color:'#26c6da',acc:'#00838f',sl:'short',res:{rain:.9}}),
+  _c('top_sleeveless','민소매 러닝',4000,'트레일무브','s',{color:'#ff7043',acc:'#d84315',sl:'none'}),
+  _c('top_hawaii','알로하 셔츠',6000,'구름','s',{color:'#ff8a65',acc:'#2e7d32',sl:'short'}),
+  _c('top_vest','경량 패딩 조끼',10000,'노스리지','pf',{color:'#37474f',acc:'#ff7043',sl:'none',puffy:true,res:{chill:.8}}),
+  _c('top_wind2','하늘 바람막이',9000,'블랙파인','psf',{color:'#4fc3f7',acc:'#0277bd',hood:1,res:{wind:.65}}),
+  _c('top_knit','아이보리 니트',8000,'포레스트원','fw',{color:'#efe6d2',acc:'#b8a47e',res:{chill:.85}}),
+  _c('top_ski','핑크 스키 점퍼',22000,'노스리지','w',{color:'#e91e63',acc:'#fff',puffy:true,hood:1,res:{blizzard:.55,chill:.6}}),
+  _c('top_penguin','펭귄 롱패딩',24000,'구름','w',{color:'#263238',acc:'#ffffff',puffy:true,coat:1,hood:1,res:{chill:.5,blizzard:.5}}),
+  _c('top_shearling','양털 후리스',13000,'포레스트원','fw',{color:'#f1e3c8',acc:'#c9a96e',puffy:true,res:{chill:.7,blizzard:.8}}),
+  _c('top_denim','데님 재킷',9000,'산들바람','pf',{color:'#4a6fa5',acc:'#2c4a78'}),
+  _c('top_safari','사파리 조끼',8000,'하이캠프','ps',{color:'#c8b27a',acc:'#6d5a2b',sl:'none'}),
+  _c('top_bear','곰돌이 후리스',12000,'구름','fw',{color:'#a1887f',acc:'#5d4037',res:{chill:.75,blizzard:.85}})],
  pants:[
-  {id:'pn_gray',name:'회색 등산바지',price:0,color:'#546e7a'},
-  {id:'pn_short',name:'반바지',price:5000,color:'#37474f',short:true},
-  {id:'pn_black',name:'검정 등산바지',price:6000,color:'#212121'},
-  {id:'pn_navy',name:'네이비 바지',price:6000,color:'#1a2a5a'},
-  {id:'pn_khaki',name:'카키 카고바지',price:7000,color:'#8d7b4f'},
-  {id:'pn_purple',name:'보라 레깅스',price:7000,color:'#7b1fa2'},
-  {id:'pn_jeans',name:'청바지',price:6000,color:'#3b5f9a'},
-  {id:'pn_beige',name:'베이지 반바지',price:5000,color:'#d9c7a0',short:true},
-  {id:'pn_pink',name:'핑크 레깅스',price:7000,color:'#f06292'},
-  {id:'pn_green',name:'초록 등산바지',price:7000,color:'#4f7a3f'}],
+  _c('pn_gray','회색 등산바지',0,'산들바람','psfw',{color:'#546e7a'}),
+  _c('pn_short','반바지',5000,'트레일무브','s',{color:'#37474f',short:true}),
+  _c('pn_black','검정 등산바지',6000,'블랙파인','psfw',{color:'#212121'}),
+  _c('pn_navy','네이비 바지',6000,'블랙파인','psfw',{color:'#1a2a5a'}),
+  _c('pn_khaki','카키 카고바지',7000,'하이캠프','pf',{color:'#8d7b4f'}),
+  _c('pn_purple','보라 레깅스',7000,'아웃라운드','psf',{color:'#7b1fa2'}),
+  _c('pn_jeans','청바지',6000,'산들바람','psf',{color:'#3b5f9a'}),
+  _c('pn_beige','베이지 반바지',5000,'산들바람','s',{color:'#d9c7a0',short:true}),
+  _c('pn_pink','핑크 레깅스',7000,'아웃라운드','psf',{color:'#f06292'}),
+  _c('pn_green','초록 등산바지',7000,'포레스트원','psf',{color:'#4f7a3f'}),
+  _c('pn_waterproof','방수 바지',9000,'노스리지','sf',{color:'#1565c0',res:{rain:.75}}),
+  _c('pn_warm','기모 등산바지',9000,'포레스트원','fw',{color:'#3e2f2f',res:{chill:.8,blizzard:.8}}),
+  _c('pn_cool','쿨 반바지',5000,'트레일무브','s',{color:'#80deea',short:true}),
+  _c('pn_ski','스키 바지',14000,'노스리지','w',{color:'#880e4f',fat:1,res:{blizzard:.7,chill:.8}}),
+  _c('pn_rainpants','노란 우비 바지',5000,'트레일무브','s',{color:'#ffd600',res:{rain:.7}}),
+  _c('pn_skirt','등산 스커트',6000,'아웃라운드','ps',{color:'#f48fb1',skirt:1,short:true}),
+  _c('pn_overall','멜빵 바지',8000,'구름','psf',{color:'#5c6bc0'}),
+  _c('pn_red','빨간 트레킹 바지',7000,'블랙파인','pfw',{color:'#c62828'}),
+  _c('pn_jogger','올리브 조거팬츠',6500,'하이캠프','psf',{color:'#6d7a4a'})],
  shoes:[
-  {id:'sh_white',name:'흰 운동화',price:0,color:'#eceff1'},
-  {id:'sh_brown',name:'갈색 등산화',price:4000,color:'#5d4037'},
-  {id:'sh_black',name:'검정 트레킹화',price:4000,color:'#263238'},
-  {id:'sh_red',name:'빨간 등산화',price:5000,color:'#c62828'},
-  {id:'sh_yellow',name:'노란 트레일화',price:5000,color:'#fbc02d'},
-  {id:'sh_blue',name:'파란 트레킹화',price:5000,color:'#1e88e5'},
-  {id:'sh_pink',name:'핑크 운동화',price:5000,color:'#f48fb1'},
-  {id:'sh_green',name:'초록 등산화',price:5000,color:'#43a047'}],
+  _c('sh_white','흰 운동화',0,'산들바람','psf',{color:'#eceff1'}),
+  _c('sh_brown','갈색 등산화',4000,'블랙파인','psfw',{color:'#5d4037'}),
+  _c('sh_black','검정 트레킹화',4000,'블랙파인','psfw',{color:'#263238'}),
+  _c('sh_red','빨간 등산화',5000,'트레일무브','psf',{color:'#c62828'}),
+  _c('sh_yellow','노란 트레일화',5000,'트레일무브','psf',{color:'#fbc02d'}),
+  _c('sh_blue','파란 트레킹화',5000,'블랙파인','psf',{color:'#1e88e5'}),
+  _c('sh_pink','핑크 운동화',5000,'아웃라운드','psf',{color:'#f48fb1'}),
+  _c('sh_green','초록 등산화',5000,'포레스트원','psf',{color:'#43a047'}),
+  _c('sh_gtx','방수 등산화',16000,'노스리지','psfw',{color:'#37474f',res:{rain:.8,chill:.92}}),
+  _c('sh_boots','방한 부츠',14000,'노스리지','fw',{color:'#6d4c41',tall:'mid',res:{chill:.85,blizzard:.8}}),
+  _c('sh_rain','노란 장화',6000,'트레일무브','s',{color:'#ffd600',tall:'boot',res:{rain:.8}}),
+  _c('sh_rainpink','핑크 장화',6000,'구름','s',{color:'#ff80ab',tall:'boot',res:{rain:.8}}),
+  _c('sh_sandal','스포츠 샌들',4000,'트레일무브','s',{color:'#26a69a',sandal:1}),
+  _c('sh_runner','트레일 러닝화',9000,'트레일무브','psf',{color:'#ff6f00'}),
+  _c('sh_snow','눈신발',15000,'노스리지','w',{color:'#eceff1',tall:'mid',res:{blizzard:.8,chill:.88}}),
+  _c('sh_purple','보라 스니커즈',5000,'구름','psf',{color:'#8e24aa'})],
  hair:[
-  {id:'hr_black',name:'검은 머리',price:0,color:'#1c1c1c'},
-  {id:'hr_brown',name:'갈색 머리',price:0,color:'#5b3a24'},
-  {id:'hr_blonde',name:'금발',price:0,color:'#d9b45a'},
-  {id:'hr_red',name:'적갈색',price:0,color:'#b5452a'},
-  {id:'hr_blue',name:'파란 머리',price:2000,color:'#3b5bdb'},
-  {id:'hr_pink',name:'핑크 머리',price:2000,color:'#f06292'},
-  {id:'hr_purple',name:'보라 머리',price:2000,color:'#8e44ad'},
-  {id:'hr_mint',name:'민트 머리',price:2000,color:'#26c6a6'}],
+  _c('hr_black','검은 머리',0,'','psfw',{color:'#1c1c1c'}),
+  _c('hr_brown','갈색 머리',0,'','psfw',{color:'#5b3a24'}),
+  _c('hr_blonde','금발',0,'','psfw',{color:'#d9b45a'}),
+  _c('hr_red','적갈색',0,'','psfw',{color:'#b5452a'}),
+  _c('hr_blue','파란 머리',2000,'','psfw',{color:'#3b5bdb'}),
+  _c('hr_pink','핑크 머리',2000,'','psfw',{color:'#f06292'}),
+  _c('hr_purple','보라 머리',2000,'','psfw',{color:'#8e44ad'}),
+  _c('hr_mint','민트 머리',2000,'','psfw',{color:'#26c6a6'})],
  skin:[
-  {id:'sk_1',name:'밝은 피부',price:0,color:'#ffd7b3'},
-  {id:'sk_2',name:'보통 피부',price:0,color:'#e8b98a'},
-  {id:'sk_3',name:'갈색 피부',price:0,color:'#a97852'},
-  {id:'sk_4',name:'짙은 피부',price:0,color:'#6e4a30'}],
+  _c('sk_1','밝은 피부',0,'','psfw',{color:'#ffd7b3'}),
+  _c('sk_2','보통 피부',0,'','psfw',{color:'#e8b98a'}),
+  _c('sk_3','갈색 피부',0,'','psfw',{color:'#a97852'}),
+  _c('sk_4','짙은 피부',0,'','psfw',{color:'#6e4a30'})],
  acc:[
-  {id:'ac_none',name:'없음',price:0,style:'none'},
-  {id:'ac_glasses',name:'둥근 안경',price:3000,color:'#37474f',style:'glasses'},
-  {id:'ac_shades',name:'선글라스',price:4000,color:'#17171a',style:'shades'},
-  {id:'ac_heart',name:'하트 선글라스',price:5000,color:'#e91e63',style:'heart'},
-  {id:'ac_scarf',name:'빨간 목도리',price:5000,color:'#e53935',style:'scarf'},
-  {id:'ac_bandana',name:'노란 반다나',price:3000,color:'#fdd835',style:'bandana'}]};
+  _c('ac_none','없음',0,'','psfw',{style:'none'}),
+  _c('ac_glasses','둥근 안경',3000,'구름','psfw',{color:'#37474f',style:'glasses'}),
+  _c('ac_shades','선글라스',4000,'아웃라운드','psf',{color:'#17171a',style:'shades'}),
+  _c('ac_heart','하트 선글라스',5000,'구름','ps',{color:'#e91e63',style:'heart'}),
+  _c('ac_scarf','빨간 목도리',5000,'포레스트원','fw',{color:'#e53935',style:'scarf',res:{chill:.9,blizzard:.9}}),
+  _c('ac_bandana','노란 반다나',3000,'트레일무브','psf',{color:'#fdd835',style:'bandana'}),
+  _c('ac_earmuff','핑크 귀마개',4000,'포레스트원','fw',{color:'#ec407a',style:'earmuff',res:{chill:.9,blizzard:.9}}),
+  _c('ac_neck','넥워머',4500,'노스리지','fw',{color:'#455a64',style:'neck',res:{chill:.9,blizzard:.85}}),
+  _c('ac_mask','방한 마스크',3000,'노스리지','w',{color:'#eceff1',style:'mask',res:{blizzard:.9}}),
+  _c('ac_umbrella','노란 우산',6000,'트레일무브','s',{color:'#ffca28',style:'umbrella',res:{rain:.8}}),
+  _c('ac_phones','헤드폰',5000,'구름','psfw',{color:'#ab47bc',style:'phones'}),
+  _c('ac_ribbon','큰 리본',3000,'구름','psfw',{color:'#ff4081',style:'ribbon'})]};
 const CAT_NAMES={hat:'🧢 모자',top:'👕 상의',pants:'👖 하의',shoes:'👟 신발',acc:'🕶 소품',hair:'💇 머리',skin:'🙂 피부'};
 const defOutfit=()=>({hat:'hat_cap',top:'top_blue',pants:'pn_gray',shoes:'sh_white',acc:'ac_none',hair:'hr_black',skin:'sk_1'});
 const cget=(cat,id)=>CLOTHES[cat].find(c=>c.id===id)||CLOTHES[cat][0];
@@ -293,7 +411,7 @@ function sfx(type){if(muted)return;try{if(!AC)AC=new(window.AudioContext||window
    지형 생성
    ===================================================================== */
 function buildTerrain(map){
-  const D=DIFF[map.diff],rnd=mulberry32(hashStr(map.mtn+map.season)),L=D.len,CS=160,n=Math.ceil(L/CS)+5,h=[0];
+  const D=levelD(map),rnd=mulberry32(hashStr(map.mtn+map.season)),L=D.len,CS=160,n=Math.ceil(L/CS)+5,h=[0];
   let prev=0;
   for(let i=1;i<n;i++){
     const x=i*CS;let s;
@@ -320,11 +438,11 @@ const cam={x:0,y:0};
 let toasts=[],floaters=[],parts=[],shake=0;
 
 function startRun(map){
-  const D=DIFF[map.diff],S=SEASONS[map.season],T=buildTerrain(map);
+  const D=levelD(map),S=SEASONS[map.season],T=buildTerrain(map);
   const R=run={map,D,S,T,key:mapKey(map),t:0,dayMax:D.day+(has('lamp')?60:0),day:D.day+(has('lamp')?60:0),stam:100,
     p:{x:120,y:0,vx:0,vy:0,face:1,ground:true,exh:false,sit:false,inv:0,stun:0,kb:0,phase:0,jreq:0,slide:false},
     trash:[],lost:[],money:0,coins:0,points:0,deposited:0,returned:0,seen:new Set(),newSp:[],hits:0,
-    rocks:[],zones:[],items:[],benches:[],bins:[],owners:[],signs:[],animals:[],trees:[],falls:[],fallT:0,
+    rocks:[],obs:[],hard:[],rolls:[],rollT:0,zones:[],items:[],benches:[],bins:[],owners:[],signs:[],animals:[],trees:[],falls:[],fallT:0,escaped:0,rescue:null,warnLow:false,warm:0,shelterBtn:null,
     weather:{on:false,next:rr_(D.wInt[0],D.wInt[1]),left:0},missionDone:false,summit:false,ended:false,fullCd:0,bonus:[],bench:false,zone:null};
   R.p.y=T.y(R.p.x);
   genWorld(R);
@@ -333,8 +451,8 @@ function startRun(map){
   build3D(R);
   cam.x=R.p.x-340;cam.y=R.p.y-340;
   state='play';
-  document.getElementById('menu').classList.add('hidden');document.getElementById('modal').classList.add('hidden');
-  toast(`${S.icon} ${map.name} (${D.label}) — ${map.peak} ${map.top.toLocaleString()}m 정상을 향해!`,'#fff');
+  document.getElementById('menu').classList.add('hidden');document.getElementById('modal').classList.add('hidden');document.getElementById('shelter').classList.add('hidden');document.getElementById('shelter').classList.remove('show');
+  toast(`${S.icon} ${map.name} (난이도 ${D.label} · ${'★'.repeat(D.stars)}) — ${map.peak} ${map.top.toLocaleString()}m`,'#fff');
   toast('🎯 미션: '+missionText(map.mission),'#ffe082');
   if(S.slip==='ice'&&!has('crampons'))toast('⚠ 빙판길이 많아요. 아이젠이 있으면 안전해요','#ffab91');
 }
@@ -347,7 +465,7 @@ function genWorld(R){
   // 바위
   const nr=Math.round(L/1000*D.rocks*1.4);let rx=[];
   for(let i=0;i<nr;i++)rx.push(900+Math.random()*(L-1700));rx.sort((a,b)=>a-b);
-  let lastR=-999;for(const v of rx){if(v-lastR<240)continue;lastR=v;R.rocks.push({x:v,w:34+Math.random()*30,h:24+Math.random()*24})}
+  let lastR=-999;for(const v of rx){if(v-lastR<240)continue;lastR=v;R.rocks.push({x:v,w:34+Math.random()*30,h:24+Math.random()*24,dmg:12,msg:'🪨 바위에 걸려 넘어졌어요! -12'})}
   // 미끄러운 구간
   const nz=Math.round(L/1000*D.slip*2);let zl=[];
   for(let i=0;i<nz;i++)zl.push(800+Math.random()*(L-1800));zl.sort((a,b)=>a-b);
@@ -357,6 +475,14 @@ function genWorld(R){
   for(let v=700+Math.random()*300;v<L-300;v+=3300+Math.random()*500)R.bins.push({x:v});
   for(let v=1800+Math.random()*600;v<L-700;v+=2400+Math.random()*800){const f=[['🍙',30],['💧',20],['🍫',15]][Math.floor(Math.random()*3)];R.items.push({k:'food',e:f[0],v:f[1],x:v,h:16})}
   for(let v=1600;v<L-400;v+=2000)R.signs.push({x:v});
+  // 장애물: 쓰러진 통나무·가시덤불(점프로 피하기) / 웅덩이·눈구덩이(느려지고 체력 소모)
+  const occ=R.rocks.map(r=>r.x);
+  const free=(x,gap)=>occ.every(o=>Math.abs(o-x)>gap)&&!R.benches.some(b=>Math.abs(b.x-x)<260)&&!R.bins.some(b=>Math.abs(b.x-x)<160);
+  const place=(n,fn,gap)=>{let g=0,c=0;while(c<n&&g++<n*40){const px=800+Math.random()*(L-1500);if(!free(px,gap))continue;occ.push(px);fn(px);c++}};
+  place(Math.round(L/1000*D.lg),px=>R.obs.push({k:'log',x:px,w:50+Math.random()*12,h:22+Math.random()*8,dmg:8,msg:'🪵 쓰러진 나무에 걸렸어요! -8'}),260);
+  place(Math.round(L/1000*D.th),px=>R.obs.push({k:'thorn',x:px,w:42,h:20,dmg:6,msg:'🌿 가시덤불에 찔렸어요! -6'}),260);
+  place(Math.round(L/1000*D.pd),px=>R.obs.push({k:'puddle',x:px,w:150+Math.random()*90,soft:1}),300);
+  R.hard=R.rocks.concat(R.obs.filter(o=>!o.soft));
   // 동전 (3개 한 줄, 일부는 점프해야 닿는 공중)
   const ng=Math.round(L/1000*D.coins*.45);
   for(let i=0;i<ng;i++){const gx=500+Math.random()*(L-1100),air=Math.random()<.28;
@@ -386,7 +512,10 @@ function genWorld(R){
     const s=cand[Math.floor(Math.random()*cand.length)];if(!picked.includes(s))picked.push(s)}
   picked.sort(()=>Math.random()-.5);
   const seg=(L-1800)/picked.length;
-  picked.forEach((s,i)=>R.animals.push({sp:s,x:900+(i+.15+Math.random()*.7)*seg,dir:Math.random()<.5?-1:1,ph:Math.random()*6,found:false,alpha:1}));
+  picked.forEach((s,i)=>{const t=(ANI[s.id]||{}).t||'quad';
+    const base={quad:230,bird:210,frog:150,snake:120,sal:110,snail:70,ladybug:80,beetle:90,butterfly:140,bee:150,cricket:120}[t]||150;
+    const fs={quad:210+s.r*28,bird:250,frog:170,snake:130,sal:110,snail:34,ladybug:60,beetle:70,butterfly:150,bee:190,cricket:150}[t]||150;
+    R.animals.push({sp:s,x:900+(i+.15+Math.random()*.7)*seg,dir:Math.random()<.5?-1:1,ph:Math.random()*6,found:false,alpha:1,flee:false,fleeT:0,lift:0,spot:false,fd:(base+s.r*25)*(.8+Math.random()*.4),fs})});
 }
 
 /* =====================================================================
@@ -396,14 +525,74 @@ const BASE=175;
 function toast(text,color,big){toasts.push({text,color:color||'#fff',t:0,max:big?3.2:2.6,big:!!big});if(toasts.length>7)toasts.shift()}
 function floater(x,y,text,color){floaters.push({x,y,text,color,t:0})}
 function addMoney(v,coin){run.money+=v;save.money+=v;if(coin)run.coins+=v}
-const weatherFx=R=>{const S=R.S.hazard,wo=R.weather.on;
-  const f={drain:0,regen:1,speed:1,push:0,label:''};if(!wo)return f;
-  if(S==='wind'){f.push=45*(has('poles')?.4:1);f.label='🌬 봄바람 (뒤로 밀려요)'}
-  if(S==='rain'){f.label='🌧 소나기';if(!has('poncho')){f.drain=2;f.speed=.92}else f.label+=' (우비 OK)'}
-  if(S==='chill'){f.label='🍂 찬 가을바람';if(!has('jacket')){f.drain=.8;f.regen=.4}else f.label+=' (재킷 OK)'}
-  if(S==='blizzard'){f.label='🌨 눈보라';if(has('jacket')){f.drain=.8;f.speed=.92;f.label+=' (재킷)'}else{f.drain=2.6;f.speed=.8}}
-  if(has('gloves'))f.drain*=.75;
-  return f};
+/* ---------- 날씨: 아이템 없이도 겪는 '체력 소모' (옷·장비는 방어용) ---------- */
+const WX={
+ wind:{d:1.0,sp:.97,push:40,name:'🌬 봄바람',msg:'🌬 봄바람! 몸이 뒤로 밀리고 체력이 닳아요'},
+ rain:{d:2.0,sp:.9,push:0,name:'🌧 소나기',msg:'🌧 소나기! 비를 맞으면 체력이 빨리 닳아요'},
+ chill:{d:1.5,sp:.95,push:0,name:'🍂 찬 가을바람',msg:'🍂 찬바람! 체력이 빨리 닳아요'},
+ blizzard:{d:2.8,sp:.8,push:0,name:'🌨 눈보라',msg:'🌨 눈보라! 체력이 아주 빨리 닳아요 — 쉼터로 피하세요'}};
+function wxResist(hz){let r=1;
+  for(const cat of ['hat','top','pants','shoes','acc']){const c=cget(cat,save.outfit[cat]);if(c.res&&c.res[hz])r*=c.res[hz]}
+  if(hz==='rain'&&has('poncho'))r*=.6;if((hz==='chill'||hz==='blizzard')&&has('jacket'))r*=.6;
+  if(has('gloves'))r*=.88;if(has('hotpack'))r*=.8;if(hz==='rain'&&has('fan'))r*=.75;
+  return Math.max(.2,r)}
+const weatherFx=R=>{const hz=R.S.hazard,x=WX[hz],f={drain:0,regen:1,speed:1,push:0,label:'',res:1};if(!R.weather.on)return f;
+  f.res=wxResist(hz);f.drain=x.d*R.D.wMul*f.res*(R.warm>0?.7:1);f.speed=1-(1-x.sp)*Math.min(1,f.res*1.2);
+  f.push=x.push*(has('poles')?.4:1)*f.res;f.regen=.6;
+  f.label=`${x.name} · 체력 -${f.drain.toFixed(1)}/초`+(f.res<.97?` (방어 ${Math.round((1-f.res)*100)}%)`:'');return f};
+/* 시간이 흐르는 행동(식사·휴식)에 쓰는 시간 진행 */
+function advance(sec){const R=run,W=R.weather,D=R.D;R.day-=sec;R.t+=sec;if(R.warm>0)R.warm-=sec;
+  if(W.on){W.left-=sec;if(W.left<=0){W.on=false;W.next=rr_(D.wInt[0],D.wInt[1])}}else W.next=Math.max(4,W.next-sec*.5)}
+
+/* ---------- 구조 (체력이 0이 되면 구조대/헬기 출동 → 구조비 지불) ---------- */
+function rescueFee(R){const prog=Math.min(1,R.p.x/R.T.summitX),heli=R.weather.on||prog>.5;
+  let fee=Math.round((heli?5000:2000)*(.8+R.D.rm*.3)*(.6+prog*.8)/100)*100;if(has('insure'))fee=Math.round(fee*.5/100)*100;return{fee,heli}}
+function startRescue(){const R=run;if(R.rescue)return;const{fee,heli}=rescueFee(R);
+  R.rescue={t:0,heli,fee,spr:null};R.p.vx=0;R.stam=0;state='rescue';for(const k in keys)keys[k]=0;sfx('fail');
+  toast(heli?'🚁 체력 바닥! 구조 헬리콥터가 출동했어요':'🚑 체력 바닥! 산악구조대가 출동했어요','#ff8a80',true);
+  if(G){R.rescue.spr=makeSprite(heli?'🚁':'🚑',5.5);G.scene.add(R.rescue.spr);G.lift=0;G.hide=false}}
+function rescueTick(dt){const R=run,Rs=R&&R.rescue;if(!Rs)return;Rs.t+=dt;gt+=dt;fdt=dt;const t=Rs.t;
+  if(G&&Rs.spr){const P=R.p,px=P.x*SC,py=-P.y*SC;
+    if(Rs.heli){const dn=clamp(t/1.6,0,1),e=dn*dn*(3-2*dn),up=clamp((t-2.7)/1.8,0,1);
+      Rs.spr.position.set(px+(1-e)*9+up*up*12,py+4.6+(1-e)*11+up*up*30,1);
+      G.lift=t>1.8?clamp((t-1.8)/.9,0,1)*3.7:0;G.hide=G.lift>3.5}
+    else{const dn=clamp(t/1.7,0,1),e=dn*dn*(3-2*dn),out=Math.max(0,t-2.7);const x=px+2.6+(1-e)*24-out*out*6;
+      Rs.spr.position.set(x,terrainH(x,0)+1.6+Math.abs(Math.sin(t*10))*.12,1);G.lift=0;G.hide=t>2.2}}
+  if(t>4.6)endRun('rescue')}
+
+/* ---------- 쉼터 (화면 전환 → 식사로 체력 회복) ---------- */
+const MEALS=[
+ {e:'🍜',name:'컵라면',price:3000,st:40,sec:14,desc:'뜨끈한 국물로 속까지 든든!'},
+ {e:'🍙',name:'김밥',price:2500,st:32,sec:10,desc:'한 줄이면 거뜬해요'},
+ {e:'🥚',name:'삶은 달걀',price:1500,st:14,sec:5,desc:'산에서 먹으면 꿀맛'},
+ {e:'🍢',name:'어묵 꼬치',price:2000,st:18,sec:6,desc:'따끈한 국물은 덤'},
+ {e:'🍫',name:'초코바',price:1200,st:10,sec:3,desc:'급할 때 달콤하게'},
+ {e:'☕',name:'핫초코',price:1500,st:10,sec:8,desc:'몸이 따뜻해져요 · 40초간 날씨 체력소모 -30%',warm:40},
+ {e:'🍲',name:'라면+김밥 세트',price:6000,st:75,sec:20,desc:'든든한 한 끼!'},
+ {e:'🍱',name:'한식 도시락',price:8500,st:100,sec:24,desc:'체력 가득 충전!'},
+ {e:'🛌',name:'쉬었다 가기',price:0,st:25,sec:25,desc:'무료! 대신 시간이 조금 흘러요',rest:1}];
+let shelterMsg='';
+function mealVals(m){const lb=has('lunchbox')&&!m.rest;return{st:Math.round(m.st*(lb?1.25:1)*(has('bottle')&&m.rest?1.3:1)),sec:Math.round(m.sec*(lb?.8:1))}}
+function enterShelter(){const R=run;if(state!=='play'||!R||!R.bench)return;state='shelter';for(const k in keys)keys[k]=0;R.p.vx=0;sfx('buy');shelterMsg='';renderShelter();
+  const s=document.getElementById('shelter');s.classList.remove('hidden');void s.offsetWidth;s.classList.add('show')}
+function exitShelter(){if(state!=='shelter')return;state='play';const s=document.getElementById('shelter');s.classList.remove('show');setTimeout(()=>{if(state!=='shelter')s.classList.add('hidden')},380)}
+function renderShelter(){const R=run,s=document.getElementById('shelter'),wf=weatherFx(R);
+  const meals=MEALS.map((m,i)=>{const v=mealVals(m),poor=save.money<m.price,full=R.stam>=99&&!m.warm;
+    return `<div class="meal"><div class="e">${m.e}</div><div style="flex:1"><b>${m.name}</b><small>${m.desc}</small><small>${m.price?won(m.price):'무료'} · ${m.warm?'🔥 체온 UP':'체력 +'+v.st} · ⏱ ${v.sec}초</small></div><button class="btn sm" data-meal="${i}" ${poor||full?'disabled':''}>${poor?'돈 부족':full?'배불러요':'먹기'}</button></div>`}).join('');
+  s.innerHTML=`<div class="hut">🏠</div><span class="steam" style="left:410px;top:20px">♨️</span><span class="steam" style="left:500px;top:30px;animation-delay:1.2s">♨️</span>
+  <h2>⛺ ${R.map.name} 쉼터</h2>
+  <div style="font-size:13px;color:#6a3d1c;margin:2px 0 6px">${R.weather.on?`밖은 ${WX[R.S.hazard].name} 중 — 식사하며 지나가길 기다려요`:'따뜻한 쉼터에서 한숨 돌려요'}</div>
+  <div class="sbar"><i style="width:${Math.round(R.stam)}%"></i></div>
+  <div style="font-size:14px;color:#5a3512;margin:5px 0">💪 체력 ${Math.round(R.stam)}/100 · 💰 ${won(save.money)} · ⏳ 일몰까지 ${Math.max(0,Math.ceil(R.day))}초${R.warm>0?' · 🔥 체온 UP':''}</div>
+  <div class="meals">${meals}</div>
+  <div style="min-height:18px;margin-top:4px;font-size:14px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)">${shelterMsg}</div>
+  <button class="btn" data-sh="out" style="margin-top:4px">🥾 다시 출발하기 (E)</button>`}
+document.getElementById('shelter').addEventListener('click',e=>{const b=e.target.closest('[data-meal],[data-sh]');if(!b)return;if(b.dataset.sh)exitShelter();else eatMeal(+b.dataset.meal)});
+function eatMeal(i){const R=run,m=MEALS[i],v=mealVals(m);if(!R||state!=='shelter'||save.money<m.price)return;
+  if(R.stam>=99&&!m.warm){shelterMsg='이미 배가 불러요 😋';renderShelter();return}
+  save.money-=m.price;R.spent=(R.spent||0)+m.price;R.stam=Math.min(100,R.stam+v.st);if(m.warm)R.warm=m.warm;advance(v.sec);persist();sfx('eat');
+  shelterMsg=`${m.e} ${m.name} 냠냠!${m.warm?' 몸이 따뜻해졌어요':' 체력 +'+v.st}  (시간 ${v.sec}초 흐름)`;renderShelter();
+  if(R.day<=0)exitShelter()}
 function slipMul(R){const t=R.S.slip,g=has('gaiters')?.75:1;if(t==='ice')return has('crampons')?0:(has('boots')?.6:1)*g;return (has('boots')?.4:1)*g}
 
 function update(dt){
@@ -413,7 +602,8 @@ function update(dt){
   const WE=R.weather;
   if(WE.on){WE.left-=dt;if(WE.left<=0){WE.on=false;WE.next=rr_(D.wInt[0],D.wInt[1]);toast('날씨가 개었어요 ☀','#c8e6c9')}}
   else{WE.next-=dt;if(WE.next<=0){WE.on=true;WE.left=D.wDur;sfx('warn');
-    const msg={wind:'🌬 봄바람이 세게 불어요! 등산 스틱이 도움돼요',rain:'🌧 소나기! 우비가 없으면 지쳐요',chill:'🍂 찬 가을바람! 재킷이 도움돼요',blizzard:'🌨 눈보라 접근! 보온 재킷이 필요해요'}[R.S.hazard];toast(msg,'#ffe082')}}
+    toast(WX[R.S.hazard].msg,'#ffe082')}}
+  if(R.warm>0)R.warm-=dt;
   const wf=weatherFx(R);
   // 입력
   const L=keys.left,Rt=keys.right;
@@ -431,6 +621,7 @@ function update(dt){
   if(sdir>0&&has('boots'))f*=1.08;
   spd*=f*wf.speed*(1-Math.min(.2,R.trash.length*.012));
   if(zone)spd*=1-.15*sm;
+  const pud=P.ground?R.obs.find(o=>o.soft&&Math.abs(P.x-o.x)<o.w/2):null;R.pud=pud||null;if(pud)spd*=.6;
   const target=dir*spd;
   P.vx+=(target-P.vx)*Math.min(1,dt*10);
   P.x+=P.vx*dt+P.kb*dt;P.kb-=P.kb*Math.min(1,6*dt);
@@ -445,19 +636,28 @@ function update(dt){
   else{P.vy+=1300*dt;P.y+=P.vy*dt;if(P.y>=gy&&P.vy>=0){P.y=gy;P.vy=0;P.ground=true}}
   if(Math.abs(P.vx)>8&&P.ground)P.phase+=dt*(canRun?16:10);
   // 벤치
-  R.bench=R.benches.some(b=>Math.abs(b.x-P.x)<80);
+  R.bench=R.benches.some(b=>Math.abs(b.x-P.x)<110);
   // 스태미나
   const moving=Math.abs(P.vx)>8;let drain=0,regen=0;
   if(moving){drain=(.8+Math.max(0,sdir)*5)*D.drain;if(sdir>0&&has('poles'))drain*=.75;if(canRun)drain*=2.6;if(sdir<-.05)drain=Math.max(.3,drain*.45);drain+=R.trash.length*.06}
   else regen=(P.sit?12:6)*(has('bottle')?1.3:1)*(P.sit&&R.bench?1.6:1)*wf.regen;
+  if(pud&&moving)drain+=1.4;
   R.stam+=(regen-drain-wf.drain)*dt;
-  if(R.stam<=0){R.stam=0;if(!P.exh){P.exh=true;toast('😮‍💨 지쳤어요! 잠시 쉬세요 (↓ 앉기)','#ffab91')}}
-  if(P.exh&&R.stam>=25)P.exh=false;
   R.stam=Math.min(100,R.stam);
-  // 바위
-  for(const r of R.rocks){if(P.inv>0||P.stun>0)break;
+  P.exh=R.stam<18;
+  if(R.stam<=0){startRescue();return}
+  if(R.stam<24&&!R.warnLow){R.warnLow=true;toast('⚠ 체력이 얼마 안 남았어요! 쉼터에서 밥을 먹거나 앉아서 쉬세요 (0이 되면 구조대 출동 · 구조비 발생)','#ffab91',true)}
+  if(R.stam>=40)R.warnLow=false;
+  // 장애물(바위·통나무·가시덤불): 점프로 넘기
+  for(const r of R.hard){if(P.inv>0||P.stun>0)break;
     const dx=Math.abs(P.x-r.x),hw=r.w/2+6;
-    if(dx<hw){const hr=r.h*Math.min(1,(hw-dx)/hw*1.8);if(T.y(P.x)-P.y<hr-4){hurt(12,'🪨 바위에 걸려 넘어졌어요! -12');break}}}
+    if(dx<hw){const hr=r.h*Math.min(1,(hw-dx)/hw*1.8);if(T.y(P.x)-P.y<hr-4){hurt(r.dmg,r.msg);break}}}
+  // 굴러오는 바위 (중·상 코스): 경고 후 오르막 위에서 굴러 내려와요
+  if(D.roll){R.rollT+=dt;if(R.rollT>D.roll*(.7+Math.random()*.6)&&P.x<T.summitX-900&&P.x>600){R.rollT=0;R.rolls.push({x:P.x+780+Math.random()*180,w:50,h:46,vx:-(270+Math.random()*60),warn:1.7,hit:false})}}
+  for(const b of R.rolls){if(b.warn>0){b.warn-=dt;continue}
+    b.x+=b.vx*dt;
+    if(!b.hit&&P.inv<=0&&P.stun<=0&&Math.abs(P.x-b.x)<b.w/2+8&&T.y(P.x)-P.y<b.h*.75){b.hit=true;hurt(16,'🪨 굴러온 바위에 맞았어요! -16')}}
+  R.rolls=R.rolls.filter(b=>b.x>P.x-600);
   // 낙석
   if(D.fall){R.fallT+=dt;if(R.fallT>D.fall*(.7+Math.random()*.6)&&P.x<T.summitX-300){R.fallT=0;R.falls.push({x:P.x+(P.face>0?1:-1)*(160+Math.random()*260)+(Math.random()-.5)*60,warn:1.4,y:-520,vy:0,hit:false})}}
   for(const fr of R.falls){
@@ -486,10 +686,17 @@ function update(dt){
     if(Math.abs(o.x-P.x)<75){const i=R.lost.findIndex(l=>l.id===o.id);if(i>=0){R.lost.splice(i,1);o.done=true;o.thanks=4;R.returned++;
       addMoney(o.reward);floater(o.x,T.y(o.x)-90,'감사 사례 +'+won(o.reward),'#ffe082');toast(`${o.e} ${o.name} 돌려줌! "고맙습니다!" ${won(o.reward)}`,'#fff59d',true);sfx('lost');checkMission(false);persist()}}}
   // 야생동물
-  const dr=has('binos')?270:135;
+  // (클릭해서 발견 / 사람이 다가가면 도망쳐요: 앉아서 살금살금, 먹이 주머니가 도움돼요)
+  const spotR=has('binos')?520:300;
   for(const a of R.animals){
     if(a.found){a.x+=a.dir*130*dt;a.alpha-=dt*.7;continue}
-    if(Math.abs(a.x-P.x)<dr&&Math.abs(T.y(a.x)-P.y)<300)discover(a)}
+    const dxp=P.x-a.x,ad=Math.abs(dxp);a.spot=ad<spotR;if(a.spot&&!R.hintAni){R.hintAni=true;toast('🔍 표시가 뜬 동물을 마우스로 클릭하면 발견! 가까이 가면 도망가요 (앉으면 덜 도망쳐요)','#fff59d',true)}
+    if(!a.flee){const fdist=a.fd*(keys.run?1.55:1)*(P.sit?.5:1)*(Math.abs(P.vx)<20?.8:1)*(has('bait')?.65:1);
+      if(ad<fdist){a.flee=true;a.dir=dxp>0?-1:1;a.fleeT=0;floater(a.x,T.y(a.x)-80,'❗','#fff')}}
+    else{a.fleeT+=dt;a.x+=a.dir*a.fs*dt;a.lift=Math.min(1,a.lift+dt*2.5);
+      if(ad>560)a.alpha-=dt*2.5;
+      if(a.fleeT>9)a.alpha=0}}
+  for(const a of R.animals)if(a.alpha<=0&&!a.found){R.escaped++;toast(`💨 ${a.sp.name}이(가) 도망쳤어요…`,'#cfd8dc')}
   R.animals=R.animals.filter(a=>a.alpha>0);
   // 플로터·토스트
   for(const t of toasts)t.t+=dt;toasts=toasts.filter(t=>t.t<t.max);
@@ -536,6 +743,7 @@ function endRun(reason){
     const b=Math.round(3000*R.D.rm/100)*100;addMoney(b);R.summitBonus=b;
     if(!cl.summit){cl.summit=true;save.tickets++;R.gotTicketS=true}
     if(!cl.best||R.t<cl.best)cl.best=Math.round(R.t);sfx('win')}
+  else if(reason==='rescue'){const pay=Math.min(save.money,R.rescue?R.rescue.fee:0);save.money-=pay;R.rescueFee=pay;R.money-=pay;sfx('fail')}
   else sfx('fail');
   persist();
   setTimeout(()=>showResult(reason),reason==='summit'?900:300)}
@@ -613,72 +821,100 @@ function makeHat(ht){
     case 'bear':{gr.add(dome(.22,1));for(const sx of [-1,1]){sph(.09,m,sx*.17,.17,0,1,1,.6);sph(.05,pink,sx*.17,.17,.03,1,1,.5)}break}
     case 'bunny':{const r=new THREE.Mesh(new THREE.TorusGeometry(.2,.02,6,18,Math.PI),mat('#fff'));r.rotation.z=0;r.position.y=.02;gr.add(r);
       for(const sx of [-1,1]){const e=sph(.08,mat('#ffffff'),sx*.1,.42,-.02,.9,3.6,.6);e.rotation.z=-sx*.12;const i=sph(.05,pink,sx*.1,.42,.02,.8,3.2,.4);i.rotation.z=-sx*.12}break}
+    case 'visor':{const b=new THREE.Mesh(new THREE.BoxGeometry(.3,.025,.2),m);b.position.set(0,.01,.23);b.rotation.x=.12;gr.add(b);const bd=new THREE.Mesh(new THREE.TorusGeometry(.215,.02,6,18),m);bd.rotation.x=Math.PI/2;bd.position.y=.02;gr.add(bd);break}
+    case 'band':{const bd=new THREE.Mesh(new THREE.TorusGeometry(.222,.035,8,20),m);bd.rotation.x=Math.PI/2;bd.position.y=.02;gr.add(bd);sph(.05,m,.2,.04,.1);break}
+    case 'beret':{gr.add(dome(.25,.5));const s=new THREE.Mesh(new THREE.CylinderGeometry(.26,.24,.05,16),m);s.position.set(.03,.0,0);s.rotation.z=.12;gr.add(s);sph(.035,dm,.02,.15,0);break}
+    case 'crown':{const c=new THREE.Mesh(new THREE.CylinderGeometry(.19,.16,.13,12),m);c.position.y=.06;gr.add(c);for(let i=0;i<5;i++){const a=i*Math.PI*2/5,t=new THREE.Mesh(new THREE.ConeGeometry(.045,.13,5),m);t.position.set(Math.sin(a)*.18,.18,Math.cos(a)*.18);gr.add(t);sph(.03,mat(['#e53935','#42a5f5','#66bb6a','#ab47bc','#ffa726'][i]),Math.sin(a)*.18,.25,Math.cos(a)*.18)}break}
+    case 'cat':{gr.add(dome(.215,.9));for(const sx of [-1,1]){const e=new THREE.Mesh(new THREE.ConeGeometry(.09,.2,3),m);e.position.set(sx*.14,.2,0);e.rotation.z=-sx*.2;gr.add(e);const i=new THREE.Mesh(new THREE.ConeGeometry(.055,.12,3),pink);i.position.set(sx*.14,.19,.03);i.rotation.z=-sx*.2;gr.add(i)}break}
+    case 'panda':{gr.add(dome(.22,1));for(const sx of [-1,1]){sph(.09,dm,sx*.17,.17,0,1,1,.6)}sph(.06,dm,0,.16,.19,1.4,.8,.6);break}
+    case 'trapper':{gr.add(dome(.225,1.05));const fur=new THREE.Mesh(new THREE.TorusGeometry(.215,.05,8,18),mat('#f3e6d3'));fur.rotation.x=Math.PI/2;fur.position.y=.03;gr.add(fur);for(const sx of [-1,1]){sph(.1,m,sx*.25,-.12,0,.6,1.5,1);sph(.07,mat('#f3e6d3'),sx*.27,-.2,0)}break}
     case 'flower':{const cols=['#ff80ab','#ffd54f','#fff','#ce93d8','#ff80ab','#ffd54f','#fff'];
       for(let i=0;i<7;i++){const a=-Math.PI*.9+i*(Math.PI*1.8/6),x=Math.sin(a)*.21,z=Math.cos(a)*.21;const f=sph(.055,mat(cols[i]),x,.08+Math.cos(a)*.03,z);sph(.025,mat('#ffeb3b'),x*1.1,.09+Math.cos(a)*.03,z*1.1)}
       const ring=new THREE.Mesh(new THREE.TorusGeometry(.2,.012,6,18),mat('#43a047'));ring.rotation.x=Math.PI/2;ring.position.y=.08;gr.add(ring);break}
   }
   return gr}
 
+const HIKER_S=1.25;
+/* 아기자기한 2등신 캐릭터: 큰 동그란 머리 · 통통한 몸 · 짧은 팔다리 · 작은 점눈과 발그레한 볼 */
 function buildHiker(o,gx){
   gx=gx||{};
   const top=cget('top',o.top),pn=cget('pants',o.pants),sh=cget('shoes',o.shoes),hr=cget('hair',o.hair),sk=cget('skin',o.skin),ht=cget('hat',o.hat),ac=cget('acc',o.acc);
-  const HY=.75,root=new THREE.Group(),upper=new THREE.Group();upper.position.y=HY;root.add(upper);
+  const HY=.42,root=new THREE.Group(),upper=new THREE.Group();upper.position.y=HY;root.add(upper);
   const legs=[],arms=[];
+  const S_=(r,c,sx,sy,sz,x,y,z,p)=>{const m=mk(new THREE.SphereGeometry(r,18,14),c);m.scale.set(sx,sy,sz);m.position.set(x,y,z);(p||root).add(m);return m};
+  const puff=top.puffy?.05:0;
+  // ── 다리 (짧고 통통) ──
   for(const sx of [-1,1]){
-    const p=new THREE.Group();p.position.set(sx*.14,HY,0);
-    const pl=pn.short?.3:.58;
-    const th=mk(new THREE.CylinderGeometry(.125,.11,pl,10),pn.color);th.position.y=-pl/2;p.add(th);
-    if(pn.short){const ca=mk(new THREE.CylinderGeometry(.085,.075,.28,8),sk.color);ca.position.y=-pl-.14;p.add(ca);const so=new THREE.Mesh(new THREE.CylinderGeometry(.08,.085,.08,8),mat('#f5f5f5'));so.position.y=-.58;p.add(so)}
-    if(gx.gaiters){const ga=mk(new THREE.CylinderGeometry(.115,.12,.16,10),'#546e7a');ga.position.y=-.52;p.add(ga)}
-    const shoe=mk(new THREE.BoxGeometry(.2,.15,.34),sh.color);shoe.position.set(0,-.67,.06);p.add(shoe);
-    const toe=mk(new THREE.SphereGeometry(.1,10,8),sh.color);toe.scale.set(1,.8,1);toe.position.set(0,-.67,.2);p.add(toe);
-    const sole=new THREE.Mesh(new THREE.BoxGeometry(.21,.04,.42),mat('#f1f1f1'));sole.position.set(0,-.74,.08);p.add(sole);
-    if(gx.crampons){for(let i=0;i<4;i++){const sp=new THREE.Mesh(new THREE.ConeGeometry(.014,.05,4),mat('#b0bec5'));sp.position.set((i%2-.5)*.09,-.78,(i>>1)*.2);sp.rotation.x=Math.PI;p.add(sp)}}
+    const p=new THREE.Group();p.position.set(sx*.13,HY,0);
+    const pl=pn.short?.17:.3,fat=pn.fat?.03:0;
+    const th=mk(new THREE.CylinderGeometry(.105+fat,.1+fat,pl,14),pn.color);th.position.y=-pl/2;p.add(th);
+    if(pn.short){const ca=mk(new THREE.CylinderGeometry(.088,.082,.2,12),sk.color);ca.position.y=-pl-.09;p.add(ca)}
+    if(gx.gaiters){const ga=mk(new THREE.CylinderGeometry(.108,.114,.12,12),'#546e7a');ga.position.y=-.3;p.add(ga)}
+    if(sh.sandal){S_(.12,sk.color,1,.55,1.5,0,-.33,.05,p);S_(.1,sh.color,1.1,.3,.9,0,-.27,.04,p)}
+    else{S_(.13,sh.color,1.05,.8,1.5,0,-.31,.05,p);
+      const so=mk(new THREE.CylinderGeometry(.14,.14,.03,16),'#f6f2ea');so.scale.set(1,1,1.5);so.position.set(0,-.41,.06);p.add(so)}
+    if(sh.tall){const hh=sh.tall==='boot'?.3:.18,sf=mk(new THREE.CylinderGeometry(.112,.127,hh,12),sh.color);sf.position.y=-.33+hh/2;p.add(sf);const cuff=new THREE.Mesh(new THREE.CylinderGeometry(.128,.128,.04,12),mat('#ffffff'));cuff.position.y=-.33+hh;p.add(cuff)}
+    if(gx.crampons){for(let i=0;i<4;i++){const sp=new THREE.Mesh(new THREE.ConeGeometry(.014,.05,4),mat('#b0bec5'));sp.position.set((i%2-.5)*.1,-.45,.02+(i>>1)*.14);sp.rotation.x=Math.PI;p.add(sp)}}
     root.add(p);legs.push(p)}
-  const puff=top.puffy?.04:0;
-  const torso=mk(new THREE.CylinderGeometry(.21+puff,.235+puff,.5,14),top.color);torso.position.y=.25;upper.add(torso);
-  const band=new THREE.Mesh(new THREE.CylinderGeometry(.216+puff,.224+puff,.06,14),mat(top.acc));band.position.y=.36;upper.add(band);
-  if(top.puffy){const b2=band.clone();b2.position.y=.14;upper.add(b2)}
-  const head=new THREE.Group();head.position.y=.8;upper.add(head);
-  const hd=mk(new THREE.SphereGeometry(.3,22,16),sk.color);hd.scale.y=.95;head.add(hd);
-  const hair=mk(new THREE.SphereGeometry(.32,20,12,0,Math.PI*2,0,Math.PI*.5),hr.color);hair.position.set(0,.03,-.02);hair.rotation.x=-.3;head.add(hair);
-  const back=mk(new THREE.SphereGeometry(.3,14,10),hr.color);back.position.set(0,-.01,-.11);back.scale.set(1,.95,.8);head.add(back);
+  if(pn.skirt){const sk3=mk(new THREE.CylinderGeometry(.2,.4,.24,20),pn.color);sk3.position.y=HY-.08;root.add(sk3)}
+  // ── 몸통 (동글동글) ──
+  if(top.coat){const sk2=mk(new THREE.CylinderGeometry(.27+puff,.38+puff,.34,20),top.color);sk2.position.y=-.03;upper.add(sk2);const hem=new THREE.Mesh(new THREE.TorusGeometry(.38+puff,.025,8,24),mat(top.acc));hem.rotation.x=Math.PI/2;hem.position.y=-.2;upper.add(hem)}
+  if(top.cape){const cp=mk(new THREE.CylinderGeometry(.22,.46,.5,18),top.color,{transparent:true,opacity:top.id==='top_rainclear'?.72:1});cp.position.y=.14;upper.add(cp)}
+  S_(.3+puff,top.color,1,.86,.9,0,.22,0,upper);
+  const band=new THREE.Mesh(new THREE.TorusGeometry(.262+puff,.028,8,22),mat(top.acc));band.rotation.x=Math.PI/2;band.position.y=.08;upper.add(band);
+  if(top.puffy){const b2=band.clone();b2.position.y=.27;upper.add(b2)}
+  if(top.hood){const hd0=new THREE.Mesh(new THREE.TorusGeometry(.3,.09,10,22),mat(top.color));hd0.rotation.x=Math.PI/2;hd0.position.y=.42;upper.add(hd0);S_(.26,top.color,1,.8,.6,0,.55,-.26,upper)}
+  // ── 머리 (크고 동그랗게) ──
+  const head=new THREE.Group();head.position.y=.88;upper.add(head);
+  const hd=mk(new THREE.SphereGeometry(.5,30,22),sk.color);hd.scale.set(1.06,.95,1);head.add(hd);
+  const hcap=mk(new THREE.SphereGeometry(.52,26,14,0,Math.PI*2,0,Math.PI*.52),hr.color);hcap.position.set(0,.02,-.03);hcap.rotation.x=-.28;head.add(hcap);
+  S_(.5,hr.color,1.04,.95,.8,0,-.03,-.15,head);
+  for(let i=0;i<5;i++){const k=Math.abs(i-2);S_(.13,hr.color,1,.75,.6,(i-2)*.16,.34-k*.04,.37-k*.06,head)}
   for(const sx of [-1,1]){
-    const e=new THREE.Mesh(new THREE.SphereGeometry(.052,10,8),mat('#17171a'));e.position.set(sx*.115,-.01,.272);e.scale.set(1,1.3,.7);head.add(e);
-    const hl=new THREE.Mesh(new THREE.SphereGeometry(.018,8,6),mat('#fff'));hl.position.set(sx*.115+.016,.024,.3);head.add(hl);
-    const ch=new THREE.Mesh(new THREE.SphereGeometry(.05,10,8),mat('#ff9aa8'));ch.position.set(sx*.19,-.09,.22);ch.scale.set(1,.6,.4);head.add(ch);
-    const ear=mk(new THREE.SphereGeometry(.065,10,8),sk.color);ear.position.set(sx*.3,-.03,0);ear.scale.set(.6,1,.8);head.add(ear)}
-  const mouth=new THREE.Mesh(new THREE.TorusGeometry(.036,.009,6,12,Math.PI),mat('#8b3a3a'));mouth.rotation.z=Math.PI;mouth.position.set(0,-.085,.283);head.add(mouth);
-  const hg=makeHat(ht);hg.position.set(0,.09,0);hg.scale.setScalar(1.5);head.add(hg);
-  if(gx.lamp){const l=new THREE.Mesh(new THREE.BoxGeometry(.1,.07,.05),mat('#fdd835'));l.position.set(0,.2,.29);head.add(l)}
-  // 액세서리
+    const e=new THREE.Mesh(new THREE.SphereGeometry(.062,14,12),mat('#2a1d1a'));e.scale.set(.9,1.25,.55);e.position.set(sx*.2,-.05,.462);head.add(e);
+    const hl=new THREE.Mesh(new THREE.SphereGeometry(.02,8,6),mat('#fff'));hl.position.set(sx*.2+.016,-.012,.488);head.add(hl);
+    S_(.085,'#ff9aa8',1.35,.8,.35,sx*.32,-.15,.36,head);
+    S_(.09,sk.color,.6,1,.8,sx*.53,-.06,0,head)}
+  S_(.03,'#e6a38c',1,.8,.8,0,-.09,.495,head);
+  const mouth=new THREE.Mesh(new THREE.TorusGeometry(.05,.012,6,14,Math.PI),mat('#9a4a45'));mouth.rotation.z=Math.PI;mouth.position.set(0,-.145,.478);head.add(mouth);
+  const hg=makeHat(ht);hg.position.set(0,.16,0);hg.scale.setScalar(2.3);head.add(hg);
+  if(gx.lamp){const l=new THREE.Mesh(new THREE.BoxGeometry(.14,.1,.07),mat('#fdd835'));l.position.set(0,.4,.44);l.rotation.x=-.5;head.add(l)}
+  // ── 소품 ──
   if(ac.style==='glasses'||ac.style==='shades'||ac.style==='heart'){
     for(const sx of [-1,1]){
-      if(ac.style==='glasses'){const r=new THREE.Mesh(new THREE.TorusGeometry(.075,.01,6,16),mat('#37474f'));r.position.set(sx*.115,-.01,.29);head.add(r)}
-      else{const l=new THREE.Mesh(new THREE.SphereGeometry(.085,12,8),mat(ac.style==='heart'?'#e91e63':'#17171a'));l.position.set(sx*.115,-.005,.272);l.scale.set(1,.85,.45);head.add(l)}}
-    const br=new THREE.Mesh(new THREE.BoxGeometry(.06,.012,.012),mat('#37474f'));br.position.set(0,-.005,.3);head.add(br)}
-  if(ac.style==='scarf'){const t=new THREE.Mesh(new THREE.TorusGeometry(.2,.065,8,18),mat(ac.color));t.rotation.x=Math.PI/2;t.position.y=.5;upper.add(t);const tl=mk(new THREE.BoxGeometry(.1,.3,.05),ac.color);tl.position.set(.1,.36,.22);tl.rotation.z=.1;upper.add(tl)}
-  if(ac.style==='bandana'){const t=new THREE.Mesh(new THREE.TorusGeometry(.2,.04,8,18),mat(ac.color));t.rotation.x=Math.PI/2;t.position.y=.5;upper.add(t);const c=mk(new THREE.ConeGeometry(.12,.2,3),ac.color);c.rotation.x=Math.PI;c.position.set(0,.4,.21);upper.add(c)}
+      if(ac.style==='glasses'){const r=new THREE.Mesh(new THREE.TorusGeometry(.105,.014,8,18),mat('#37474f'));r.position.set(sx*.2,-.045,.485);head.add(r)}
+      else{const l=new THREE.Mesh(new THREE.SphereGeometry(.13,14,10),mat(ac.style==='heart'?'#e91e63':'#17171a'));l.position.set(sx*.2,-.04,.455);l.scale.set(1,.85,.35);head.add(l)}}
+    const br=new THREE.Mesh(new THREE.BoxGeometry(.1,.016,.016),mat('#37474f'));br.position.set(0,-.04,.5);head.add(br)}
+  if(ac.style==='scarf'){const t=new THREE.Mesh(new THREE.TorusGeometry(.3,.085,10,22),mat(ac.color));t.rotation.x=Math.PI/2;t.position.y=.43;upper.add(t);const tl=mk(new THREE.BoxGeometry(.14,.32,.06),ac.color);tl.position.set(.14,.24,.27);tl.rotation.z=.1;upper.add(tl)}
+  if(ac.style==='earmuff'||ac.style==='phones'){const hb2=new THREE.Mesh(new THREE.TorusGeometry(.53,.035,8,22,Math.PI),mat(ac.style==='phones'?ac.color:'#e0e0e0'));hb2.position.y=.0;head.add(hb2);for(const sx of [-1,1]){const m2=mk(new THREE.SphereGeometry(.16,12,10),ac.color);m2.scale.set(.7,1,1);m2.position.set(sx*.55,-.06,0);head.add(m2)}}
+  if(ac.style==='neck'){const t=new THREE.Mesh(new THREE.TorusGeometry(.3,.12,10,22),mat(ac.color));t.rotation.x=Math.PI/2;t.position.y=.44;upper.add(t)}
+  if(ac.style==='mask'){const m3=mk(new THREE.SphereGeometry(.28,14,10),ac.color);m3.scale.set(1.15,.6,.7);m3.position.set(0,-.2,.34);head.add(m3)}
+  if(ac.style==='umbrella'){const ug=new THREE.Group(),can=mk(new THREE.SphereGeometry(1,22,10,0,Math.PI*2,0,Math.PI/2),ac.color);can.scale.set(1,.5,1);ug.add(can);const ring=new THREE.Mesh(new THREE.TorusGeometry(1,.03,6,28),mat('#fff'));ring.rotation.x=Math.PI/2;ug.add(ring);const stk=new THREE.Mesh(new THREE.CylinderGeometry(.022,.022,.6,6),mat('#6d4c41'));stk.position.y=-.25;ug.add(stk);ug.position.set(0,.85,0);head.add(ug)}
+  if(ac.style==='ribbon'){const gp=new THREE.Group();for(const sx of [-1,1]){const w=mk(new THREE.ConeGeometry(.14,.28,3),ac.color);w.rotation.z=sx*Math.PI/2;w.position.set(sx*.14,0,0);gp.add(w)}gp.add(mk(new THREE.SphereGeometry(.07,10,8),ac.color));gp.position.set(.34,.38,.2);head.add(gp)}
+  if(ac.style==='bandana'){const t=new THREE.Mesh(new THREE.TorusGeometry(.3,.06,10,22),mat(ac.color));t.rotation.x=Math.PI/2;t.position.y=.43;upper.add(t);const c=mk(new THREE.ConeGeometry(.16,.26,3),ac.color);c.rotation.x=Math.PI;c.position.set(0,.3,.27);upper.add(c)}
+  // ── 팔 (짧고 동글) ──
   for(const sx of [-1,1]){
-    const a=new THREE.Group();a.position.set(sx*.27,.45,0);
-    const sl=mk(new THREE.CylinderGeometry(.075+puff*.6,.068+puff*.6,.36,10),top.color);sl.position.y=-.18;a.add(sl);
-    const hand=mk(new THREE.SphereGeometry(.085,10,8),gx.gloves?'#e53935':sk.color);hand.position.y=-.4;a.add(hand);
-    if(gx.poles){const pole=mk(new THREE.CylinderGeometry(.016,.011,.8,6),'#90a4ae');pole.position.set(0,-.7,.03);pole.rotation.x=-.18;a.add(pole);
-      const gr=new THREE.Mesh(new THREE.CylinderGeometry(.034,.034,.14,8),mat('#e53935'));gr.position.set(0,-.38,0);a.add(gr)}
-    a.rotation.z=-sx*.1;upper.add(a);arms.push(a)}
-  const pk=mk(new THREE.BoxGeometry(.44,gx.pack?.6:.44,gx.pack?.26:.2),gx.pack?'#e65100':'#8d6e63');pk.position.set(0,.28,-.27);upper.add(pk);
-  if(gx.pack){const roll=mk(new THREE.CylinderGeometry(.09,.09,.42,10),'#455a64');roll.rotation.z=Math.PI/2;roll.position.set(0,.62,-.27);upper.add(roll)}
-  for(const sx of [-1,1]){const st=new THREE.Mesh(new THREE.BoxGeometry(.055,.46,.02),mat('#37474f'));st.position.set(sx*.12,.28,.205);st.rotation.x=.05;upper.add(st)}
-  if(gx.binos){const g=new THREE.Group();for(const sx of [-1,1]){const c=mk(new THREE.CylinderGeometry(.04,.046,.13,8),'#263238');c.rotation.x=Math.PI/2;c.position.x=sx*.05;g.add(c)}g.position.set(0,.3,.24);upper.add(g)}
-  if(gx.camera){const c=mk(new THREE.BoxGeometry(.14,.1,.07),'#37474f');c.position.set(.17,.1,.23);upper.add(c);const ln=new THREE.Mesh(new THREE.CylinderGeometry(.028,.028,.03,8),mat('#90caf9'));ln.rotation.x=Math.PI/2;ln.position.set(.17,.1,.27);upper.add(ln)}
-  root.scale.setScalar(1.15);
+    const a=new THREE.Group();a.position.set(sx*.31,.34,0);
+    const slen=top.sl==='short'?.1:top.sl==='none'?.02:.24;
+    const sl=mk(new THREE.CylinderGeometry(.085+puff*.6,.078+puff*.6,slen,12),top.color);sl.position.y=-slen/2;a.add(sl);
+    if(slen<.24){const bare=.24-slen,ca=mk(new THREE.CylinderGeometry(.075,.07,bare,12),sk.color);ca.position.y=-slen-bare/2;a.add(ca);if(top.sl==='none'){S_(.095,top.color,1,.9,1,0,0,0,a)}}
+    S_(.1,gx.gloves?'#e53935':sk.color,1,1,1,0,-.29,0,a);
+    if(gx.poles){const pole=mk(new THREE.CylinderGeometry(.018,.012,.9,6),'#90a4ae');pole.position.set(0,-.55,.04);pole.rotation.x=-.2;a.add(pole);const gr=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.14,8),mat('#e53935'));gr.position.set(0,-.28,0);a.add(gr)}
+    a.rotation.z=-sx*.14;upper.add(a);arms.push(a)}
+  // ── 배낭·장비 ──
+  const pk=mk(new THREE.BoxGeometry(.5,gx.pack?.62:.46,gx.pack?.24:.2),gx.pack?'#e65100':'#8d6e63');pk.position.set(0,.26,-.31);upper.add(pk);
+  if(gx.pack){const roll=mk(new THREE.CylinderGeometry(.1,.1,.46,12),'#455a64');roll.rotation.z=Math.PI/2;roll.position.set(0,.62,-.31);upper.add(roll)}
+  for(const sx of [-1,1]){const st=new THREE.Mesh(new THREE.BoxGeometry(.06,.4,.02),mat('#37474f'));st.position.set(sx*.14,.26,.265);st.rotation.x=.08;upper.add(st)}
+  if(gx.binos){const g=new THREE.Group();for(const sx of [-1,1]){const c=mk(new THREE.CylinderGeometry(.045,.052,.15,10),'#263238');c.rotation.x=Math.PI/2;c.position.x=sx*.06;g.add(c)}g.position.set(0,.3,.29);upper.add(g)}
+  if(gx.camera){const c=mk(new THREE.BoxGeometry(.16,.11,.08),'#37474f');c.position.set(.18,.12,.28);upper.add(c);const ln=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.03,10),mat('#90caf9'));ln.rotation.x=Math.PI/2;ln.position.set(.18,.12,.33);upper.add(ln)}
+  root.scale.setScalar(HIKER_S);
   return {root,upper,head,legs,arms,hy:HY};
 }
 function poseHiker(h,s){
   const sw=s.sw||0;
   h.legs[0].rotation.x=s.sit?-1.4:s.air?-.55:sw*.85;h.legs[1].rotation.x=s.sit?-1.4:s.air?.35:-sw*.85;
   h.arms[0].rotation.x=s.sit?-.7:s.air?-2.3:s.stun?Math.sin(s.t*30)*.9-.6:-sw*.7;h.arms[1].rotation.x=s.sit?-.7:s.air?-2.3:s.stun?Math.sin(s.t*30+2)*.9-.6:sw*.7;
-  h.upper.position.y=h.hy-(s.sit?.3:0)+(s.moving?Math.abs(Math.sin(s.phase||0))*.04:0);
+  h.upper.position.y=h.hy-(s.sit?.17:0)+(s.moving?Math.abs(Math.sin(s.phase||0))*.04:0);
   h.upper.rotation.x+=((s.stun?-.45:s.exh?.4:s.lean||0)-h.upper.rotation.x)*Math.min(1,fdt*10);
   h.head.rotation.x=s.exh?.3:0;h.head.rotation.z=s.moving?Math.sin((s.phase||0)*2)*.05:0;
   if(s.wave){h.arms[1].rotation.z=2.6+Math.sin(s.t*8)*.4;h.arms[1].rotation.x=0}}
@@ -702,7 +938,7 @@ function build3D(R){
   const S=R.S,season=R.map.season,T=R.T;
   W3={T,seed:hashStr(R.map.mtn)%997,Lw:T.L*SC,topH:-T.yTop*SC,summitX:T.summitX*SC,season};
   const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,W/H,.5,3500);sc.add(cam);
-  G={scene:sc,camera:cam,R,season,t:0,ry:Math.PI/2-.45,cx:6,cy:0,wl:0,skyKey:'',fallObjs:new Map(),pxv:6};
+  G={scene:sc,camera:cam,R,season,t:0,ry:Math.PI/2-.45,cx:6,cy:0,wl:0,skyKey:'',fallObjs:new Map(),rollObjs:new Map(),pxv:6,lift:0,hide:false};
   // 하늘
   G.skyCanvas=document.createElement('canvas');G.skyCanvas.width=4;G.skyCanvas.height=256;G.skyTex=new THREE.CanvasTexture(G.skyCanvas);sc.background=G.skyTex;
   sc.fog=new THREE.Fog(S.sky[1],120,1500);
@@ -716,7 +952,7 @@ function build3D(R){
   buildRange(R,sc,-330,95,1,.0);buildRange(R,sc,-560,150,2,.0);buildRange(R,sc,-820,210,3,.0);
   buildForest(R,sc);buildScatter(R,sc);buildCover(R,sc);buildClouds(R,sc);buildProps(R,sc);buildActors(R,sc);buildWeather(R,sc);
   // 플레이어
-  G.player=buildHiker(save.outfit,gearOpts());sc.add(G.player.root);
+  G.player=buildHiker(save.outfit,gearOpts());G.player.root.scale.setScalar(HIKER_S*1.35);sc.add(G.player.root);
   G.sweat=makeSprite('💦',1.2);G.sweat.visible=false;sc.add(G.sweat);
   const py=-R.p.y*SC;G.cy=py;G.cx=R.p.x*SC+5;
   envUpdate(R,1);
@@ -813,7 +1049,7 @@ function buildForest(R,sc){
 /* ---------- 바위·꽃·낙엽 ---------- */
 function buildScatter(R,sc){
   const rnd=mulberry32(hashStr(R.map.mtn+'sc')),season=R.map.season,Lw=W3.Lw;
-  const n=Math.round(Lw*.7),m=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),new THREE.MeshLambertMaterial({color:0xffffff,flatShading:true}),n),d=new THREE.Object3D(),c=new THREE.Color();
+  const n=Math.round(Lw*.7),m=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),new THREE.MeshLambertMaterial({color:0xffffff,flatShading:false}),n),d=new THREE.Object3D(),c=new THREE.Color();
   for(let i=0;i<n;i++){const x=-20+rnd()*(Lw+60),z=rnd()<.85?-(3+rnd()*60):4+rnd()*6,s=.5+Math.pow(rnd(),2)*3.2;
     d.position.set(x,terrainH(x,z)+s*.2,z);d.rotation.set(rnd()*3,rnd()*6,rnd()*3);d.scale.set(s*(.8+rnd()*.6),s*.65,s*(.8+rnd()*.6));d.updateMatrix();m.setMatrixAt(i,d.matrix);
     const g=.42+rnd()*.2;season==='winter'?c.setRGB(g+.35,g+.38,g+.42):c.setRGB(g,g*.98,g*.94);m.setColorAt(i,c)}
@@ -849,11 +1085,17 @@ function buildClouds(R,sc){
 /* ---------- 이정표·쉼터·분리수거함·정상석 ---------- */
 function buildProps(R,sc){
   const T=R.T;
-  for(const b of R.benches){const g=new THREE.Group(),z=-2.3,x=b.x*SC;
-    const seat=mk(new THREE.BoxGeometry(2.4,.16,.8),'#9a7452');seat.position.y=.62;g.add(seat);
-    const back=mk(new THREE.BoxGeometry(2.4,.6,.1),'#8d6e63');back.position.set(0,1.05,-.36);g.add(back);
-    for(const sx of [-1,1]){const l=mk(new THREE.BoxGeometry(.14,.62,.7),'#6d4c41');l.position.set(sx*1.05,.31,0);g.add(l)}
-    const lb=labelPlane('🪑 쉼터',1.9,.55,256,72,'rgba(30,40,50,.75)','#fff');lb.position.set(0,2.0,0);g.add(lb);
+  for(const b of R.benches){const g=new THREE.Group(),z=-2.9,x=b.x*SC,winter=R.map.season==='winter';
+    const fl=mk(new THREE.BoxGeometry(5.4,.26,3),'#b88a5c');fl.position.y=.13;g.add(fl);
+    for(const sx of [-1,1])for(const sz of [-1,1]){const p=mk(new THREE.CylinderGeometry(.15,.18,3,8),'#9a6b45');p.position.set(sx*2.4,1.75,sz*1.2);g.add(p)}
+    const rf=mk(new THREE.ConeGeometry(4.1,1.8,4),winter?'#f3f8ff':'#ef7a7a');rf.rotation.y=Math.PI/4;rf.scale.z=.66;rf.position.y=4.1;g.add(rf);
+    const top=mk(new THREE.SphereGeometry(.28,10,8),'#ffd54f');top.position.y=5.05;g.add(top);
+    const seat=mk(new THREE.BoxGeometry(3.4,.2,.75),'#a77c52');seat.position.set(0,.85,-.8);g.add(seat);
+    const bk=mk(new THREE.BoxGeometry(3.4,.7,.12),'#946a45');bk.position.set(0,1.3,-1.15);g.add(bk);
+    const tb=mk(new THREE.BoxGeometry(2.4,.16,1.05),'#d1a577');tb.position.set(0,1.12,.4);g.add(tb);
+    for(const sx of [-1,1]){const l=mk(new THREE.BoxGeometry(.14,.95,.14),'#8d6240');l.position.set(sx*1.0,.62,.4);g.add(l)}
+    const em=makeSprite('🍜',1.15);em.position.set(-.5,1.85,.4);g.add(em);const em2=makeSprite('🍙',1.0);em2.position.set(.55,1.8,.4);g.add(em2);
+    const lb=labelPlane('🏠 쉼터 · E 키',2.9,.62,384,84,'rgba(70,45,30,.8)','#fff');lb.position.set(0,5.75,0);g.add(lb);
     g.position.set(x,terrainH(x,z),z);sc.add(g)}
   for(const b of R.bins){const g=new THREE.Group(),z=-2.3,x=b.x*SC;
     const bx=mk(new THREE.BoxGeometry(1.3,1.6,1),'#2e7d32');bx.position.y=.8;g.add(bx);
@@ -1033,12 +1275,33 @@ function rockMesh(w,h,seed){
   const geo=new THREE.IcosahedronGeometry(1,1),p=geo.attributes.position;
   for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),n=.78+hash2(Math.round(x*50),Math.round(y*50+z*30),seed)*.4;p.setXYZ(i,x*n,y*n,z*n)}
   geo.computeVertexNormals();
-  const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:G.season==='winter'?0x9aa1ab:0x7b8088,flatShading:true}));m.scale.set(w,h,w*.85);m.castShadow=true;m.receiveShadow=true;m.rotation.y=seed*1.7;
+  const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:G.season==='winter'?0xaab1bd:0x8a9099,flatShading:false}));m.scale.set(w,h,w*.85);m.castShadow=true;m.receiveShadow=true;m.rotation.y=seed*1.7;
   if(G.season==='winter'){const cap=new THREE.Mesh(new THREE.SphereGeometry(.85,12,8,0,Math.PI*2,0,Math.PI*.42),new THREE.MeshLambertMaterial({color:0xffffff}));cap.position.y=.45;m.add(cap)}
   return m}
 function buildActors(R,sc){
   const T=R.T;
   R.rocks.forEach((r,i)=>{const m=rockMesh(r.w*SC*.62,r.h*SC*.8,i+3),x=r.x*SC;m.position.set(x,terrainH(x,0)+r.h*SC*.22,0);sc.add(m)});
+  // 장애물 메시 (통나무·가시덤불·웅덩이)
+  const sea=R.map.season,wint=sea==='winter';
+  for(const o of R.obs){const x=o.x*SC,g=new THREE.Group();
+    if(o.k==='log'){const r=o.h*SC*.55,len=o.w*SC*1.15;
+      const lg=mk(new THREE.CylinderGeometry(r,r*1.06,len,12),'#7b5238');lg.rotation.z=Math.PI/2;g.add(lg);
+      for(const sx of [-1,1]){const cap=new THREE.Mesh(new THREE.CircleGeometry(r*.97,12),mat('#e0c08e'));cap.position.x=sx*len/2*1.002;cap.rotation.y=sx>0?Math.PI/2:-Math.PI/2;g.add(cap);
+        const ring=new THREE.Mesh(new THREE.RingGeometry(r*.34,r*.42,12),mat('#b58a58'));ring.position.x=sx*len/2*1.004;ring.rotation.y=sx>0?Math.PI/2:-Math.PI/2;g.add(ring)}
+      const moss=mk(new THREE.SphereGeometry(r*.75,8,6),wint?'#ffffff':'#6aa04a');moss.scale.set(1.5,.42,1);moss.position.set(0,r*.85,0);g.add(moss);
+      const br=mk(new THREE.CylinderGeometry(.09,.14,.9,6),'#6a4630');br.position.set(len*.2,r*.9,.2);br.rotation.z=-.7;g.add(br);
+      g.position.set(x,terrainH(x,0)+r*.9,.3);g.rotation.y=.28;sc.add(g)}
+    else if(o.k==='thorn'){const col=wint?'#8d6e63':'#3e7a34';
+      for(let i=0;i<9;i++){const a=i*2.4,rad=.2+(i%3)*.26,h=1+(i%4)*.22,c=mk(new THREE.ConeGeometry(.17,h,5),col);c.position.set(Math.cos(a)*rad*1.2,h/2,Math.sin(a)*rad*.5);c.rotation.z=Math.cos(a)*.35;c.rotation.x=Math.sin(a)*.2;g.add(c)}
+      for(let i=0;i<5;i++){const bb=mk(new THREE.SphereGeometry(.13,8,6),wint?'#ef9a9a':'#e53935');bb.position.set(Math.cos(i*1.3)*.7,.7+(i%3)*.25,Math.sin(i*1.7)*.3+.35);g.add(bb)}
+      g.position.set(x,terrainH(x,0)+.02,0);sc.add(g)}
+    else{const hw=o.w*SC/2,n=14,pos=[],idx=[],zr=1.7;
+      for(let i=0;i<=n;i++){const u=i/n*2-1,px=x+u*hw,zz=zr*Math.sqrt(Math.max(0,1-u*u));for(const zk of [-1,0,1])pos.push(px,terrainH(px,zk*zz)+.07,zk*zz)}
+      for(let i=0;i<n;i++)for(let j=0;j<2;j++){const a=i*3+j,b=(i+1)*3+j;idx.push(a,a+1,b,b,a+1,b+1)}
+      const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals();
+      const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:{spring:'#7a5a3a',summer:'#5bb8ee',fall:'#d9732b',winter:'#ffffff'}[sea],transparent:sea==='summer',opacity:.88,side:THREE.DoubleSide}));m.receiveShadow=true;sc.add(m);
+      if(sea==='winter'||sea==='fall')for(let i=0;i<6;i++){const px=x+(Math.random()-.5)*hw*1.6,pz=(Math.random()-.5)*2,bb=mk(new THREE.SphereGeometry(.5+Math.random()*.35,8,6),sea==='winter'?'#f5f9ff':['#e65100','#f9a825','#bf360c'][i%3]);bb.scale.y=.55;bb.position.set(px,terrainH(px,pz)+.15,pz);sc.add(bb)}
+      const lb=makeSprite({spring:'🟤',summer:'💧',fall:'🍂',winter:'❄️'}[sea],1.3);lb.position.set(x,terrainH(x,0)+1.5,0);sc.add(lb)}}
   const glowTex=dotTex();
   for(const it of R.items){
     const sz=it.k==='lost'?1.7:it.k==='food'?1.45:it.k==='coin'?1.35:1.25;
@@ -1051,7 +1314,7 @@ function buildActors(R,sc){
     const sh=new THREE.Mesh(new THREE.CircleGeometry(.9,16),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.25,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.05;g.add(sh);
     if(a.sp.r>=2){const gl_=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:new THREE.Color(RAR[a.sp.r].c),transparent:true,opacity:.5,depthWrite:false,blending:THREE.AdditiveBlending}));gl_.scale.set(5,5,1);gl_.position.y=1.5;g.add(gl_);a.glow=gl_}
     const sp=buildAnimal(a.sp);g.add(sp);a.spr=sp;a.base=sp.scale.x;sp.rotation.y=Math.PI/2-.5;
-    const eye=makeSprite('👀',.9);eye.position.y=3.5;eye.visible=false;g.add(eye);a.eye=eye;
+    const eye=makeSprite('🔍',1.5);eye.position.y=3.5;eye.visible=false;g.add(eye);a.eye=eye;
     g.position.set(x,y,z);a.obj=g;a.gz=z;a.gy=y;sc.add(g)}
   for(const o of R.owners){
     const rnd=mulberry32(hashStr('own'+o.id+R.map.mtn)),pick=c=>CLOTHES[c][Math.floor(rnd()*CLOTHES[c].length)].id;
@@ -1112,31 +1375,30 @@ function render3D(R){
   const px=P.x*SC,py=-P.y*SC;
   // 플레이어
   const h=G.player,moving=Math.abs(P.vx)>8&&P.ground;
-  h.root.position.set(px,py,0);
+  h.root.position.set(px,py+(G.lift||0),0);
   const tr=P.face>0?Math.PI/2-.75:-Math.PI/2+.75;G.ry+=(tr-G.ry)*Math.min(1,fdt*9);h.root.rotation.y=G.ry;
   const sl=T.slope(P.x);
   poseHiker(h,{moving,sw:moving?Math.sin(P.phase):0,phase:P.phase,sit:P.sit,air:!P.ground,stun:P.stun>0,exh:P.exh&&!moving,lean:moving?clamp(sl*.5,0,.35)+.05:0,t});
-  h.root.visible=!(P.inv>0&&Math.floor(P.inv*14)%2);
-  G.sweat.visible=P.exh;G.sweat.position.set(px,py+2.8+Math.sin(t*6)*.1,0);
+  h.root.visible=!G.hide&&!(P.inv>0&&Math.floor(P.inv*14)%2);
+  G.sweat.visible=P.exh&&!G.hide;G.sweat.position.set(px,py+3.7+Math.sin(t*6)*.1,0);
   // 아이템
   for(const it of R.items){if(!it.obj)continue;
     if(it.got){it.obj.visible=false;continue}
     const near=Math.abs(it.x-P.x)<1600;it.obj.visible=near;
     if(near)it.obj.position.y=terrainH(it.x*SC,0)+(it.h+12)*SC+Math.sin(t*3+it.x*.01)*.12}
   // 동물
-  const dr=has('binos');
   for(const a of R.animals){if(!a.obj)continue;
-    const x=a.x*SC,hop=Math.abs(Math.sin(t*3+a.ph))*(a.found?.8:.3);
+    const x=a.x*SC,run_=a.flee||a.found,hop=Math.abs(Math.sin(t*(run_?9:3)+a.ph))*(run_?.55:.3);
     a.obj.position.set(x,terrainH(x,a.gz)+hop,a.gz);
     const md=a.spr.userData,al=Math.max(0,a.alpha);
-    if(md.fly)a.obj.position.y+=md.fly+Math.sin(t*3+a.ph)*.25;
+    if(md.fly)a.obj.position.y+=md.fly+Math.sin(t*(a.flee?9:3)+a.ph)*.25+a.lift*3.5;
     a.spr.rotation.y+=((md.fly?(a.dir>0?.3:-.3):(a.dir>0?Math.PI/2-.5:-Math.PI/2+.5))-a.spr.rotation.y)*Math.min(1,fdt*8);
     a.spr.scale.y=a.base*(1+Math.sin(t*4+a.ph)*.03);
     if(md.tail)md.tail.rotation.y=Math.sin(t*7+a.ph)*.35;
     for(const w of md.wings)w.rotation.z=w.userData.sx*Math.sin(t*26+a.ph)*.8;
     for(const m of md.mats)m.opacity=al;
     if(a.glow)a.glow.material.opacity=.5*al*(a.found?0:1);
-    a.eye.visible=dr&&!a.found&&Math.abs(a.x-P.x)<560;if(a.eye.visible)a.eye.position.y=3.5+Math.sin(t*5)*.15}
+    a.eye.visible=a.spot&&!a.found&&al>.4;if(a.eye.visible){a.eye.position.y=2.4+a.base*1.9+Math.sin(t*6)*.18;const q=1+Math.sin(t*8)*.12;a.eye.scale.set(1.5*q,1.5*q,1)}}
   // 주인
   for(const o of R.owners){const hk=o.hk;if(!hk)continue;
     const near=Math.abs(o.x-P.x)<1800;hk.root.visible=near;o.bub.visible=near;if(!near)continue;
@@ -1157,6 +1419,11 @@ function render3D(R){
     o.warn.position.set(fx,gy+2.6,0);o.warn.visible=f.warn>0;
     o.rock.visible=f.warn<=0;o.rock.position.set(fx,-f.y*SC+.6,0);o.rock.rotation.x+=fdt*3}
   for(const [f,o] of G.fallObjs)if(!live.has(f)){G.scene.remove(o.ring,o.rock,o.warn);G.fallObjs.delete(f)}
+  // 굴러오는 바위
+  const liveR=new Set(R.rolls);
+  for(const b of R.rolls){let o=G.rollObjs.get(b);if(!o){o={rock:rockMesh(2.3,2.2,11)};G.scene.add(o.rock);G.rollObjs.set(b,o)}
+    const bx=b.x*SC;o.rock.visible=b.warn<=0;o.rock.position.set(bx,terrainH(bx,0)+1.5,0);o.rock.rotation.z+=fdt*(b.warn>0?0:6)}
+  for(const [b,o] of G.rollObjs)if(!liveR.has(b)){G.scene.remove(o.rock);G.rollObjs.delete(b)}
   // 깃발
   if(G.flag){G.flag.rotation.y=Math.sin(t*4)*.35}
   // 환경
@@ -1198,18 +1465,18 @@ function drawWeatherOverlay(R,df){
 /* ---------- 옷장 미리보기 ---------- */
 let pv=null;
 function initPreview(){if(pv)return pv;
-  const c=document.createElement('canvas');c.style.cssText='width:270px;height:380px;border-radius:14px;background:linear-gradient(#bfe3ff,#e9f5ff);display:block';
+  const c=document.createElement('canvas');c.style.cssText='position:relative;width:270px;height:380px;border-radius:20px;border:4px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.12);background:linear-gradient(#bfe3ff,#e9f5ff);display:block';
   const r=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});r.setPixelRatio(1.5);r.setSize(270,380,false);
-  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,270/380,.1,50);cam.position.set(0,1.25,5.6);cam.lookAt(0,1.05,0);
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,270/380,.1,50);cam.position.set(0,1.3,5.6);cam.lookAt(0,1.12,0);
   sc.add(new THREE.HemisphereLight(0xffffff,0x887766,.9));const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(3,5,4);sc.add(dl);
   const disc=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,.06,32),new THREE.MeshLambertMaterial({color:0x7cb36b}));disc.position.y=-.03;sc.add(disc);
   pv={c,r,sc,cam,hk:null};return pv}
 function rebuildPreview(){initPreview();if(pv.hk)pv.sc.remove(pv.hk.root);pv.hk=buildHiker(save.outfit,gearOpts());pv.sc.add(pv.hk.root)}
-function tickPreview(dt){if(!pv||!pv.hk)return;pv.hk.root.rotation.y+=dt*.7;pv.hk.root.scale.setScalar(1.15);
+function tickPreview(dt){if(!pv||!pv.hk)return;pv.hk.root.rotation.y+=dt*.7;pv.hk.root.scale.setScalar(HIKER_S);
   poseHiker(pv.hk,{sw:Math.sin(gt*3)*.15,t:gt});pv.r.render(pv.sc,pv.cam)}
 
 /* ---------- HUD ---------- */
-function panel(x,y,w,h){ctx.fillStyle='rgba(15,25,35,.62)';rr(x,y,w,h,10);ctx.fill()}
+function panel(x,y,w,h){ctx.fillStyle='rgba(66,52,104,.62)';rr(x,y,w,h,16);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=2;ctx.stroke()}
 function bar(x,y,w,h,f,c,bg){ctx.fillStyle=bg||'rgba(255,255,255,.2)';rr(x,y,w,h,h/2);ctx.fill();if(f>0){ctx.fillStyle=c;rr(x,y,Math.max(h,w*Math.min(1,f)),h,h/2);ctx.fill()}}
 function txt(s,x,y,size,color,align,bold){ctx.font=`${bold?'bold ':''}${size}px ${EMOJI}`;ctx.fillStyle=color||'#fff';ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(s,x,y)}
 function drawHUD(R){
@@ -1217,7 +1484,7 @@ function drawHUD(R){
   const alt=Math.round(m.start+(0-P.y)/(0-T.yTop)*(m.top-m.start));
   // 좌상단
   panel(10,10,278,92);
-  txt(`${R.S.icon} ${m.name} · ${R.D.label}`,20,26,15,'#fff',0,1);
+  txt(`${R.S.icon} ${m.name} · ${R.D.label} ${"★".repeat(R.D.stars)}`,20,26,15,'#fff',0,1);
   txt(`⛰ ${Math.max(m.start,Math.min(m.top,alt)).toLocaleString()}m / ${m.top.toLocaleString()}m`,278,26,13,'#cfe8ff','right');
   txt('체력',20,48,12,'#bcd');
   const sc=R.stam>50?'#66bb6a':R.stam>25?'#ffca28':'#ef5350';bar(56,42,222,12,R.stam/100,sc);
@@ -1238,8 +1505,13 @@ function drawHUD(R){
   if(R.lost.length){const o=R.owners.find(o=>!o.done&&R.lost.some(l=>l.id===o.id));if(o){const d=Math.max(0,Math.round((o.x-P.x)/12));txt(`${o.e} 주인까지 ${d}m ${o.x>P.x?'→':'←'}`,W-252,108,12,'#ffe082',0,1)}}
   // 상태
   const wf=weatherFx(R),st=[];
-  if(wf.label)st.push(wf.label);if(R.zone)st.push(`⚠ ${R.S.slipName}${slipMul(R)===0?' (아이젠 OK)':''}`);if(P.sit&&R.bench)st.push('🪑 쉼터에서 휴식 중');else if(P.sit)st.push('🪑 휴식 중');
+  if(wf.label)st.push(wf.label);if(R.pud)st.push({spring:'🟤 진흙탕 — 느려지고 체력이 닳아요',summer:'💧 계곡물 — 느려지고 체력이 닳아요',fall:'🍂 낙엽 더미 — 느려지고 체력이 닳아요',winter:'❄ 눈구덩이 — 느려지고 체력이 닳아요'}[R.map.season]);if(R.zone)st.push(`⚠ ${R.S.slipName}${slipMul(R)===0?' (아이젠 OK)':''}`);if(P.sit&&R.bench)st.push('🪑 쉼터에서 휴식 중');else if(P.sit)st.push('🪑 휴식 중');
   st.forEach((s,i)=>{ctx.font=`bold 13px ${EMOJI}`;const w=ctx.measureText(s).width+18;panel(W/2-w/2,64+i*28,w,24);txt(s,W/2,76+i*28,13,'#ffe082','center',1)});
+  // 쉼터 안내 / 굴러오는 바위 경고 / 체력 경고
+  R.shelterBtn=null;
+  if(R.bench&&state==='play'){const bw=240,bx=W/2-bw/2,by=H-96;ctx.fillStyle='rgba(239,110,110,.96)';rr(bx,by,bw,36,18);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();txt('🏠 쉼터 들어가기  [E]',W/2,by+18,17,'#fff','center');R.shelterBtn={x:bx,y:by,w:bw,h:36}}
+  for(const b of R.rolls){if(b.warn>0&&Math.floor(gt*8)%2){panel(W-216,H/2-28,196,56);txt('⚠ 굴러오는 바위!',W-118,H/2-8,16,'#ff8a80','center',1);txt('점프로 넘으세요 →',W-118,H/2+14,12,'#fff','center')}}
+  if(R.stam<24&&R.stam>0&&Math.floor(gt*4)%2){ctx.fillStyle='rgba(255,60,60,.1)';ctx.fillRect(0,0,W,H)}
   // 토스트
   let ty=H-150;
   toasts.slice().reverse().forEach((t,i)=>{const a=Math.min(1,(t.max-t.t)*2,t.t*6+.2);ctx.globalAlpha=a;
@@ -1260,9 +1532,10 @@ function drawHUD(R){
   ctx.fillStyle='#ff5252';ctx.beginPath();ctx.arc(px+pw*pf,pyy-3,5,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();
   txt('🚩',px+pw+2,py+4,14,'#fff','center');txt('입구',px-14,py+14,10,'#bcd','center');
   txt(`${Math.round(pf*100)}%`,px+pw/2,py-9,11,'#cde','center',1);
-  txt('P 일시정지 · M 소리',W-10,H-10,10,'rgba(255,255,255,.55)','right');
+  txt('P 일시정지 · M 소리 · E 쉼터 · 동물 클릭',W-10,H-10,10,'rgba(255,255,255,.7)','right');
+  if(R.rescue){const t=R.rescue.t;ctx.fillStyle='rgba(20,10,30,'+Math.min(.55,t*.3)+')';ctx.fillRect(0,0,W,H);txt(R.rescue.heli?'🚁 구조 헬리콥터 출동!':'🚑 산악구조대 출동!',W/2,H/2-30,34,'#fff','center',1);txt('체력이 바닥났어요 · 구조비 '+won(Math.min(save.money,R.rescue.fee))+' 청구 예정',W/2,H/2+14,18,'#ffcc80','center')}
 }
-function missionShort(mt){return {trash:'분리수거함(♻)에 버려야 인정',lost:'? 모자 등을 주워 주인에게!',species:'동물에게 다가가면 발견',money:'동전·지폐를 주우세요',safe:'점프로 바위를 넘으세요',time:'달리기(Shift)를 활용하세요'}[mt.type]||''}
+function missionShort(mt){return {trash:'분리수거함(♻)에 버려야 인정',lost:'? 모자 등을 주워 주인에게!',species:'🔍 표시 동물을 클릭! (다가가면 도망가요)',money:'동전·지폐를 주우세요',safe:'점프로 바위를 넘으세요',time:'달리기(Shift)를 활용하세요'}[mt.type]||''}
 
 /* =====================================================================
    입력
@@ -1273,15 +1546,28 @@ addEventListener('keydown',e=>{
     if(e.code==='KeyP'||e.code==='Escape'){if(!e.repeat)togglePause();e.preventDefault();return}
     if(e.code==='KeyM'){muted=!muted;toast(muted?'🔇 소리 끔':'🔊 소리 켬','#fff');return}
   }
+  if(state==='shelter'&&(e.code==='Escape'||e.code==='KeyE'||e.code==='Enter')){exitShelter();e.preventDefault();return}
+  if(state==='play'&&(e.code==='KeyE'||e.code==='Enter')){enterShelter();e.preventDefault();return}
   const k=KMAP[e.code];if(!k||state!=='play')return;e.preventDefault();
   if(k==='jump'){if(!e.repeat)run.p.jreq=.14}else keys[k]=1});
 addEventListener('keyup',e=>{const k=KMAP[e.code];if(k&&k!=='jump')keys[k]=0});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
 if('ontouchstart' in window){document.getElementById('touch').classList.remove('hidden')}
 document.querySelectorAll('#touch .tb').forEach(b=>{const k=b.dataset.k;
-  const on=e=>{e.preventDefault();if(state!=='play')return;if(k==='jump')run.p.jreq=.14;else keys[k]=1};
-  const off=e=>{e.preventDefault();if(k!=='jump')keys[k]=0};
+  const on=e=>{e.preventDefault();if(state!=='play')return;if(k==='jump')run.p.jreq=.14;else if(k==='enter')enterShelter();else keys[k]=1};
+  const off=e=>{e.preventDefault();if(k!=='jump'&&k!=='enter')keys[k]=0};
   b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off)});
+
+/* ---------- 마우스/터치: 동물 클릭으로 발견, 쉼터 버튼 ---------- */
+const _av=new THREE.Vector3();
+function animalScreen(a){if(!a.obj||!G)return[-999,-999];_av.set(a.obj.position.x,a.obj.position.y+a.base*.75,a.obj.position.z).project(G.camera);return[(_av.x+1)/2*W,(1-_av.y)/2*H]}
+function clickAt(mx,my){const R=run;if(!R)return;
+  const sb=R.shelterBtn;if(sb&&mx>=sb.x&&mx<=sb.x+sb.w&&my>=sb.y&&my<=sb.y+sb.h){enterShelter();return}
+  let best=null,bd=1e9;
+  for(const a of R.animals){if(a.found||!a.spot||a.alpha<.4)continue;const[sx,sy]=animalScreen(a),rad=36+a.base*15,d=Math.hypot(mx-sx,my-sy);if(d<rad&&d<bd){bd=d;best=a}}
+  if(best)discover(best)}
+stage.addEventListener('pointerdown',e=>{if(state!=='play')return;if(e.target.closest&&e.target.closest('.tb'))return;
+  const rc=stage.getBoundingClientRect(),k=rc.width/W;clickAt((e.clientX-rc.left)/k,(e.clientY-rc.top)/k)});
 
 /* =====================================================================
    모달 (일시정지·결과)
@@ -1305,8 +1591,11 @@ function showResult(reason){
   rows.push(['♻ 쓰레기 분리수거',`${R.deposited}개`]);
   rows.push(['🙋 분실물 찾아줌',`${R.returned}개`]);
   rows.push(['🐾 발견한 동물',`${R.seen.size}종 (신규 ${R.newSp.length})`]);
+  if(R.escaped)rows.push(['💨 놓친(도망간) 동물',`${R.escaped}마리`]);
   rows.push(['⭐ 획득 포인트',`${R.points}P`]);
   if(ok)rows.push(['🏔 정상 보너스',won(R.summitBonus)]);
+  if(R.spent)rows.push(['🍜 쉼터 식비',`-${won(R.spent)}`]);
+  if(reason==='rescue')rows.push([`${R.rescue.heli?'🚁 헬기':'🚑 구조대'} 구조비`,`-${won(R.rescueFee)}`]);
   rows.push(['💰 이번 수입 합계',won(R.money)]);
   let tk='';
   if(R.gotTicketS)tk+='<div class="note">🎫 <b>정상 등정 첫 성공!</b> 장비 구매권 +1</div>';
@@ -1315,14 +1604,15 @@ function showResult(reason){
   if(ok&&!R.gotTicketS)tk+='<div class="note">🏔 이미 등정한 산이에요. (구매권은 첫 등정에만 지급)</div>';
   const nw=R.newSp.length?`<div class="note">📖 새로 등록: ${R.newSp.map(s=>s.e+s.name).join(', ')}</div>`:'';
   const bn=R.bonus.length?`<div class="note">${R.bonus.join('<br>')}</div>`:'';
-  const title=ok?`🏔 ${R.map.peak} 정상 등정 성공!`:reason==='sunset'?'🌆 해가 졌어요… 구조대와 하산':'⛺ 하산했어요';
+  const title=ok?`🏔 ${R.map.peak} 정상 등정 성공!`:reason==='rescue'?(R.rescue.heli?'🚁 체력이 바닥나 헬기로 구조됐어요':'🚑 체력이 바닥나 구조대에 구조됐어요'):reason==='sunset'?'🌆 해가 졌어요… 구조대와 하산':'⛺ 하산했어요';
+  if(reason==='rescue')tk+=`<div class="note">🆘 체력이 0이 되어 구조됐어요. 구조비 <b>${won(R.rescueFee)}</b>${R.rescueFee<R.rescue.fee?' (가진 돈이 모자라 전부 냈어요)':''}가 청구됐어요.<br>쉼터(🏠)에서 밥을 먹고 앉아서 쉬면서 체력을 관리하세요. 산악 보험 🛡️이 있으면 50% 할인!</div>`;
   mbox.innerHTML=`<h2>${title}</h2><div style="font-size:13px;color:#567">${R.S.icon} ${R.map.park} · ${R.map.name}(${R.D.label})</div><table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>${tk}${nw}${bn}<div style="font-size:13px">보유 🎫 ${save.tickets}장 · 💰 ${won(save.money)}${save.tickets>0?' → 장비점에서 장비를 살 수 있어요!':''}</div><div class="mb"><button class="btn alt" data-m="menu">메뉴로</button><button class="btn" data-m="retry">다시 도전</button></div>`;
   modal.classList.remove('hidden')}
 
 /* =====================================================================
    메뉴 UI
    ===================================================================== */
-const ui={tab:'map',season:'spring',cat:'top'};
+const ui={tab:'map',season:'spring',cat:'top',sf:'all'};
 const menu=document.getElementById('menu');
 function renderMenu(){
   const S=SEASONS[ui.season];menu.style.setProperty('--c1',S.c1);menu.style.setProperty('--c2',S.c2);
@@ -1333,24 +1623,30 @@ function renderMenu(){
   <div id="tabs">${[['map','🥾 등산 가기'],['shop','🛒 장비점'],['wardrobe','👕 옷장'],['codex',`📖 야생동물 도감 ${cnt}/${SPECIES.length}`],['help','❓ 도움말']].map(t=>`<div class="tab ${ui.tab===t[0]?'on':''}" data-tab="${t[0]}">${t[1]}</div>`).join('')}</div>
   <div id="content">${body}</div>`;
   if(ui.tab==='wardrobe'){const w=document.getElementById('pvwrap');if(w&&typeof THREE!=='undefined'){try{rebuildPreview();w.appendChild(pv.c)}catch(e){w.textContent='3D 미리보기를 쓸 수 없어요'}}}}
+const RES_NAMES={wind:'바람',rain:'소나기',chill:'찬바람',blizzard:'눈보라'};
 function wardrobeTab(){
-  const tabs=Object.keys(CAT_NAMES).map(c=>`<div class="sbtn ${ui.cat===c?'on':''}" style="background:#546e7a;font-size:13px;padding:7px" data-cat="${c}">${CAT_NAMES[c]}</div>`).join('');
-  const items=CLOTHES[ui.cat].map(c=>{const own=cOwned(c),eq=save.outfit[ui.cat]===c.id;
+  const tabs=Object.keys(CAT_NAMES).map(c=>`<div class="sbtn ${ui.cat===c?'on':''}" style="background:#8e7cc3;font-size:13px;padding:6px" data-cat="${c}">${CAT_NAMES[c]} <small>${CLOTHES[c].length}</small></div>`).join('');
+  const sf=ui.sf||'all';
+  const flt=[['all','전체 🌈'],...SEASON_KEYS.map(k=>[k,SEASONS[k].icon+' '+SEASONS[k].name])].map(([k,n])=>`<div class="sbtn ${sf===k?'on':''}" style="background:#ff8fab;font-size:12px;padding:4px 2px" data-sf="${k}">${n}</div>`).join('');
+  const list=CLOTHES[ui.cat].filter(c=>sf==='all'||(c.ss||'psfw').includes(SPS[sf]));
+  const items=list.map(c=>{const own=cOwned(c),eq=save.outfit[ui.cat]===c.id;
     const sw=c.color?`<span class="sw" style="background:${c.color}"></span>`:'<span class="sw">🚫</span>';
-    const btn=eq?'<button class="btn alt" disabled>착용 중</button>':own?`<button class="btn" data-ceq="${c.id}">입기</button>`:`<button class="btn" data-cbuy="${c.id}" ${save.money<c.price?'disabled':''}>${won(c.price)} 구매</button>`;
-    return `<div class="item" style="align-items:center">${sw}<div class="in"><b>${c.name}</b><div class="pr">${c.price?won(c.price):'기본 제공'}</div>${btn}</div></div>`}).join('');
-  return `<div style="display:flex;gap:14px"><div id="pvwrap" style="width:270px;flex:none"></div><div style="flex:1;min-width:0"><div class="note">💰 <b>${won(save.money)}</b> — 옷은 구매권 없이 <b>돈만 있으면</b> 살 수 있어요. 산에서 번 돈으로 옷을 사서 갈아입어 보세요! (등산 중 캐릭터에도 그대로 적용돼요)</div><div class="seasons">${tabs}</div><div class="grid2">${items}</div></div></div>`}
+    const btn=eq?'<button class="btn sm alt" disabled>착용 중 ✓</button>':own?`<button class="btn sm" data-ceq="${c.id}">입기</button>`:`<button class="btn sm" data-cbuy="${c.id}" ${save.money<c.price?'disabled':''}>${won(c.price)} 구매</button>`;
+    const se=(c.ss||'psfw').length>=4?'<span>🌈 사계절</span>':SEASON_KEYS.filter(k=>(c.ss||'').includes(SPS[k])).map(k=>`<span>${SEASONS[k].icon}</span>`).join('');
+    const rs=c.res?Object.keys(c.res).map(k=>`<span class="g">${RES_NAMES[k]} -${Math.round((1-c.res[k])*100)}%</span>`).join(''):'';
+    return `<div class="item" style="align-items:center">${sw}<div class="in"><b>${c.name}</b>${c.brand?`<div class="brand">${c.brand}</div>`:''}<div class="tags">${se}${rs}</div><div class="pr">${c.price?won(c.price):'기본 제공'}</div>${btn}</div></div>`}).join('')||'<div class="note">이 계절에 어울리는 아이템이 없어요</div>';
+  return `<div style="display:flex;gap:14px"><div id="pvwrap" style="width:270px;flex:none"></div><div style="flex:1;min-width:0"><div class="note">💰 <b>${won(save.money)}</b> — 옷은 구매권 없이 <b>돈만 있으면</b> 살 수 있어요. 비 오는 날엔 🌧 우비·장화, 눈보라엔 🧥 롱패딩·부츠가 체력을 아껴줘요!<br><small>※ 브랜드는 모두 게임 속 가상의 브랜드예요.</small></div><div class="seasons" style="flex-wrap:wrap;gap:5px">${tabs}</div><div class="seasons" style="gap:5px">${flt}</div><div class="grid2">${items}</div></div></div>`}
 function mapTab(){
   const S=SEASONS[ui.season];
   const sb=SEASON_KEYS.map(k=>`<div class="sbtn ${ui.season===k?'on':''}" style="background:${SEASONS[k].c2}" data-season="${k}">${SEASONS[k].icon} ${SEASONS[k].name}</div>`).join('');
   const cards=MAPS.filter(m=>m.season===ui.season).map(m=>{
-    const D=DIFF[m.diff],cl=save.clears[mapKey(m)]||{};
+    const D=levelD(m),cl=save.clears[mapKey(m)]||{};
     const chips=S.gear.map(g=>`<span class="chip ${has(g)?'have':''}">${gearById[g].icon} ${gearById[g].name}${has(g)?' ✓':''}</span>`).join('');
-    return `<div class="card" style="--dc:${D.color}"><h3><span class="badge">${D.label}</span>${m.name}</h3>
+    return `<div class="card" style="--dc:${D.color}"><h3><span class="badge">${D.label}</span>${m.name}</h3><div class="stars">${"★".repeat(D.stars)}<i>${"★".repeat(5-D.stars)}</i> 난이도 ${D.stars}/5</div>
     <div class="sub">${m.park} · ${m.peak} ${m.top.toLocaleString()}m · 코스 ${(D.len/2800).toFixed(1)}km</div>
     <p>${m.desc}</p>
     <div class="mis">🎯 ${missionText(m.mission)}</div>
-    <div class="sub">보상 배율 ×${D.rm} · 구간 날씨: ${S.hazard==='wind'?'봄바람':S.hazard==='rain'?'소나기':S.hazard==='chill'?'찬바람':'눈보라'} · 지형: ${S.slipName}</div>
+    <div class="sub">🪵 장애물 ${D.lg>.65?"많음":D.lg>.4?"보통":"적음"}${D.th>.3?" · 🌿 가시덤불":""}${D.roll?" · 🪨 굴러오는 바위":""}${D.fall?" · ☄ 낙석":""}</div><div class="sub">보상 배율 ×${D.rm.toFixed(1)} · 구간 날씨: ${S.hazard==='wind'?'봄바람':S.hazard==='rain'?'소나기':S.hazard==='chill'?'찬바람':'눈보라'} · 지형: ${S.slipName}</div>
     <div class="chips">${chips}</div>
     <div class="status">${cl.summit?'⛰ 정상 완료':'· 미등정'} ${cl.mission?'  🎯 미션 완료':''} ${cl.best?'  ⏱ '+Math.floor(cl.best/60)+':'+String(cl.best%60).padStart(2,'0'):''}</div>
     <button class="btn" data-start="${mapKey(m)}">출발하기</button></div>`}).join('');
@@ -1372,7 +1668,7 @@ function helpTab(){return `<div class="help">
 <h4>🎮 조작법</h4>
 <p><kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> 이동 · <kbd>Space</kbd>/<kbd>↑</kbd>/<kbd>W</kbd> 점프 · <kbd>Shift</kbd> 달리기(체력 소모 큼) · <kbd>↓</kbd>/<kbd>S</kbd> 앉아서 쉬기(체력 빠르게 회복, 쉼터 벤치에서는 더 빨라요) · <kbd>P</kbd> 일시정지 · <kbd>M</kbd> 소리</p>
 <h4>🏔 목표</h4>
-<p>해가 지기 전에 정상(🏁)에 오르세요. 오르막이 가파를수록 체력이 빨리 닳고 느려져요. 체력이 0이 되면 지쳐서 쉬어야 해요. 길에 있는 🍙💧🍫은 체력을 채워줘요.</p>
+<p>해가 지기 전에 정상(🏁)에 오르세요. 오르막이 가파를수록 체력이 빨리 닳고 느려져요. 체력이 0이 되면 구조대/헬기가 출동해 하산시켜 주고 <b>구조비</b>를 내야 해요! 길에 있는 🍙💧🍫과 <b>쉼터(🏠)의 식사</b>로 체력을 채우세요.</p>
 <h4>💰 돈 버는 법</h4>
 <p>🪙💵💰 동전·지폐 줍기(공중에 뜬 건 점프!) · 🥤🥫🍾 쓰레기를 주워 <b>분리수거함(♻)</b>에 버리기(가방 용량 제한) · 🧢👓📱 <b>분실물</b>을 주워 길 위쪽의 주인(🙋)에게 돌려주기 · 정상/미션 보너스</p>
 <h4>🎫 장비 구매</h4>
@@ -1380,16 +1676,17 @@ function helpTab(){return `<div class="help">
 <h4>👕 옷장</h4>
 <p>번 돈으로 모자·상의·하의·신발을 사서 <b>옷장 탭</b>에서 갈아입을 수 있어요. 구매권은 필요 없고 돈만 있으면 돼요. 3D 미리보기로 입어보고, 등산할 때 그대로 입고 나가요. 등산 장비(배낭·스틱·쌍안경·카메라·헤드랜턴·아이젠)도 캐릭터에 보여요.</p>
 <h4>🐾 야생동물 도감</h4>
-<p>동물에게 가까이 다가가면 자동으로 발견돼요. 처음 발견하면 도감에 등록되고 등급별 포인트(일반 10 · 희귀 30 · 매우 희귀 60 · 전설 100 · 신화 200)를 받아요. 쌍안경은 발견 거리 2배, 카메라는 포인트 +50%!</p>
-<h4>⚠ 위험 요소</h4>
-<p>🪨 바위(점프로 넘기) · ☄ 낙석(그림자 경고 후 떨어져요, 중·상 코스) · 날씨 · 미끄러운 구간. 난이도 <b>하/중/상</b>은 코스 길이, 경사, 위험 빈도, 보상 배율이 달라요.</p>
+<p>동물이 보이면 🔍 표시가 떠요. <b>마우스(터치)로 동물을 클릭</b>해야 발견돼요! 사람이 다가가면 동물이 놀라서 <b>도망쳐요</b> (달리면 더 멀리서, 앉아서 살금살금 가면 가까이서 도망쳐요). 처음 발견하면 도감에 등록되고 등급별 포인트(일반 10 · 희귀 30 · 매우 희귀 60 · 전설 100 · 신화 200)를 받아요. 쌍안경은 탐지 거리 증가, 카메라는 포인트 +50%, 도토리 먹이는 도망 거리 감소!</p>
+<h4>🌧 날씨</h4><p>날씨(봄바람·소나기·찬바람·눈보라)는 아이템이 없어도 겪는 일이에요. 피해 대신 <b>체력을 빠르게 깎아요</b>. 난이도가 높을수록 세져요. 계절에 맞는 옷(우비·롱패딩·방한 부츠 등)과 장비(핫팩·재킷)가 닳는 속도를 줄여줘요.</p><h4>🏠 쉼터</h4><p>길가 쉼터 근처에서 <kbd>E</kbd>(또는 화면 버튼 클릭)를 누르면 화면이 바뀌어 쉼터로 들어가요. 컵라면·김밥·핫초코 등을 사 먹고 체력을 채워요. 식사하면 시간이 흘러요 (일몰이 가까워지고 날씨는 지나가요).</p><h4>🚁 구조</h4><p>체력이 0이 되면 구조대(🚑)나 헬기(🚁)가 와서 데려가요. 대신 <b>구조비</b>가 청구돼요 (헬기는 더 비싸요). 산악 보험 🛡️이 있으면 절반!</p><h4>⚠ 위험 요소</h4>
+<p>🪨 바위·🪵 쓰러진 통나무·🌿 가시덤불(점프로 넘기) · 💧 웅덩이·눈구덩이(느려지고 체력 소모) · 🪨 굴러오는 바위(중·상 코스, 경고 후 내려와요) · ☄ 낙석 · 미끄러운 구간. 난이도 <b>하/중/상</b>은 코스 길이, 경사, 위험 빈도, 보상 배율이 달라요.</p>
 <h4>🗻 산 정보</h4>
-<p>북한산·소백산·지리산(봄) / 계룡산·오대산·월악산(여름) / 내장산·치악산·설악산(가을 단풍) / 태백산·덕유산·한라산(겨울 설산) — 모두 한국의 국립공원이에요. (고도·코스 길이는 게임용 설정)</p>
+<p>봄 — 북한산·변산반도·월출산·소백산·지리산 / 여름 — 계룡산·주왕산·한려해상·가야산·월악산 / 가을 — 내장산·무등산·속리산·치악산·설악산 / 겨울 — 태백산·경주·오대산·덕유산·한라산 (계절마다 5곳, 난이도 ★1~5) — 모두 한국의 국립공원이에요. (고도·코스 길이는 게임용 설정)</p>
 <div class="mb"><button class="btn alt" data-reset="1">저장 데이터 초기화</button></div></div>`}
 
 menu.addEventListener('click',e=>{
-  const t=e.target.closest('[data-tab],[data-season],[data-start],[data-buy],[data-reset],[data-cat],[data-ceq],[data-cbuy]');if(!t)return;
-  if(t.dataset.cat){ui.cat=t.dataset.cat;renderMenu()}
+  const t=e.target.closest('[data-tab],[data-season],[data-start],[data-buy],[data-reset],[data-cat],[data-ceq],[data-cbuy],[data-sf]');if(!t)return;
+  if(t.dataset.sf){ui.sf=t.dataset.sf;renderMenu()}
+  else if(t.dataset.cat){ui.cat=t.dataset.cat;renderMenu()}
   else if(t.dataset.ceq){save.outfit[ui.cat]=t.dataset.ceq;persist();renderMenu()}
   else if(t.dataset.cbuy){const c=cget(ui.cat,t.dataset.cbuy);if(!cOwned(c)&&save.money>=c.price){save.money-=c.price;save.wardrobe[c.id]=1;save.outfit[ui.cat]=c.id;persist();sfx('buy');renderMenu()}}
   else if(t.dataset.tab){ui.tab=t.dataset.tab;renderMenu()}
@@ -1402,6 +1699,8 @@ menu.addEventListener('click',e=>{
 let last=performance.now();
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;fdt=dt;
   if(state==='play')update(dt);
+  else if(state==='rescue')rescueTick(dt);
+  stage.style.cursor=state==='play'?'crosshair':'';
   if(run&&G&&state!=='menu')render();
   else if(state==='menu'&&ui.tab==='wardrobe'){gt+=dt;try{tickPreview(dt)}catch(e){}}
   requestAnimationFrame(frame)}
