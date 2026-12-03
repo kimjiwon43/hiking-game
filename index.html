@@ -579,7 +579,7 @@ function initShelterView(){if(sv)return sv;
   const c=document.createElement('canvas');c.style.cssText='position:relative;width:340px;height:330px;border-radius:22px;border:4px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.16);display:block;background:#f2c88f';
   const r=new THREE.WebGLRenderer({canvas:c,antialias:true});r.setPixelRatio(1.5);r.setSize(340,330,false);
   const sc=new THREE.Scene();sc.background=new THREE.Color(0xf6d9a8);
-  const cam=new THREE.PerspectiveCamera(32,340/330,.1,50);cam.position.set(0,2.2,7);cam.lookAt(0,1.6,0);
+  const cam=new THREE.PerspectiveCamera(32,340/330,.1,50);cam.position.set(0,2.3,7.8);cam.lookAt(0,1.65,0);
   sc.add(new THREE.HemisphereLight(0xfff2dc,0x9a6a40,1.05));const dl=new THREE.DirectionalLight(0xffe2b0,.7);dl.position.set(2,5,5);sc.add(dl);
   const B=(w,h,d,col,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:col}));m.position.set(x,y,z);sc.add(m);return m};
   B(10,.2,7,'#a8703f',0,-.1,0);B(10,6,.2,'#e6b97f',0,2.8,-1.7);
@@ -930,7 +930,7 @@ function buildHiker(o,gx){
   if(top.puffy){const b2=band.clone();b2.position.y=.3;upper.add(b2)}
   if(top.hood){const hd0=new THREE.Mesh(new THREE.TorusGeometry(.35,.1,10,22),mat(top.color));hd0.rotation.x=Math.PI/2;hd0.position.y=.46;upper.add(hd0);S_(.3,top.color,1,.8,.6,0,.62,-.3,upper)}
   // ── 머리 (크고 동그랗게) ──
-  const head=new THREE.Group();head.position.y=.93;upper.add(head);
+  const head=new THREE.Group();head.position.y=1;head.scale.setScalar(1.14);upper.add(head);
   const hd=mk(new THREE.SphereGeometry(.5,30,22),sk.color);hd.scale.set(1.06,.95,1);head.add(hd);
   const hcap=mk(new THREE.SphereGeometry(.52,26,14,0,Math.PI*2,0,Math.PI*.52),hr.color);hcap.position.set(0,.02,-.03);hcap.rotation.x=-.28;head.add(hcap);
   S_(.5,hr.color,1.04,.95,.8,0,-.03,-.15,head);
@@ -972,9 +972,11 @@ function buildHiker(o,gx){
 
   if(gx.binos){const g=new THREE.Group();for(const sx of [-1,1]){const c=mk(new THREE.CylinderGeometry(.045,.052,.15,10),'#263238');c.rotation.x=Math.PI/2;c.position.x=sx*.06;g.add(c)}g.position.set(0,.28,.36);upper.add(g)}
   if(gx.camera){const c=mk(new THREE.BoxGeometry(.16,.11,.08),'#37474f');c.position.set(.22,.1,.35);upper.add(c);const ln=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.03,10),mat('#90caf9'));ln.rotation.x=Math.PI/2;ln.position.set(.22,.1,.4);upper.add(ln)}
-  root.scale.setScalar(HIKER_S);
+  root.scale.setScalar(HIKER_S);addOutline(root);
   return {root,upper,head,legs,arms,hy:HY,moO,cheeks,eyeM,mouth};
 }
+function addOutline(root){const om=new THREE.MeshBasicMaterial({color:'#4a2f3c',side:THREE.BackSide});const ms=[];root.traverse(o=>{if(o.isMesh&&o.geometry){const g=o.geometry.parameters||{},ty=o.geometry.type;if((ty==='SphereGeometry'&&g.radius>=.1)||(ty==='CylinderGeometry'&&Math.max(g.radiusTop,g.radiusBottom)>=.09&&g.height>=.1))ms.push(o)}});
+  for(const m of ms){const ol=new THREE.Mesh(m.geometry,om);ol.scale.setScalar(1.055);ol.castShadow=false;m.add(ol)}}
 function poseHiker(h,s){
   const sw=s.sw||0;
   h.legs[0].rotation.x=s.sit?-1.4:s.air?-.55:sw*.85;h.legs[1].rotation.x=s.sit?-1.4:s.air?.35:-sw*.85;
@@ -1017,7 +1019,7 @@ function build3D(R){
   buildRange(R,sc,-330,95,1,.0);buildRange(R,sc,-560,150,2,.0);buildRange(R,sc,-820,210,3,.0);
   buildForest(R,sc);buildScatter(R,sc);buildCover(R,sc);buildClouds(R,sc);buildProps(R,sc);buildActors(R,sc);buildWeather(R,sc);
   // 플레이어
-  G.player=buildHiker(save.outfit,gearOpts());G.player.root.scale.setScalar(HIKER_S*1.35);sc.add(G.player.root);
+  G.player=buildHiker(save.outfit,gearOpts());G.player.root.scale.setScalar(HIKER_S*1.6);sc.add(G.player.root);
   G.sweat=makeSprite('💦',1.2);G.sweat.visible=false;sc.add(G.sweat);
   const py=-R.p.y*SC;G.cy=py;G.cx=R.p.x*SC+5;
   envUpdate(R,1);
@@ -1445,6 +1447,10 @@ function render3D(R){
   const sl=T.slope(P.x);
   poseHiker(h,{moving,sw:moving?Math.sin(P.phase):0,phase:P.phase,sit:P.sit,air:!P.ground,stun:P.stun>0,exh:P.exh&&!moving,lean:moving?clamp(sl*.5,0,.35)+.05:0,t});
   h.root.visible=!G.hide&&!(P.inv>0&&Math.floor(P.inv*14)%2);
+  {const bl=(t%3.6)<.12,ey=bl?.12:1.2;for(const m of h.eyeM)m.scale.y+=(ey-m.scale.y)*Math.min(1,fdt*30);
+   G.puffs=G.puffs||[];G.puffT=(G.puffT||0)-fdt;
+   if(moving&&G.puffT<=0){G.puffT=.16;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:dotTex(),color:0xfff6e6,transparent:true,opacity:.7,depthWrite:false}));s.position.set(px-P.face*.5,py+.18,.5);s.scale.setScalar(.3);G.scene.add(s);G.puffs.push({s,l:.55})}
+   for(let i=G.puffs.length-1;i>=0;i--){const p=G.puffs[i];p.l-=fdt;p.s.scale.addScalar(fdt*1.1);p.s.position.y+=fdt*.5;p.s.material.opacity=Math.max(0,p.l*1.2);if(p.l<=0){G.scene.remove(p.s);p.s.material.dispose();G.puffs.splice(i,1)}}}
   G.sweat.visible=P.exh&&!G.hide;G.sweat.position.set(px,py+3.7+Math.sin(t*6)*.1,0);
   // 아이템
   for(const it of R.items){if(!it.obj)continue;
@@ -1499,7 +1505,7 @@ function render3D(R){
   // 카메라
   G.cx+=((px+4.6)-G.cx)*Math.min(1,fdt*4);G.cy+=(py-G.cy)*Math.min(1,fdt*3.5);
   const sx=shake>0?(Math.random()-.5)*shake*.06:0,sy=shake>0?(Math.random()-.5)*shake*.06:0;
-  cam.position.set(G.cx-1+sx,G.cy+4.2+sy,22);cam.lookAt(G.cx,G.cy+3.9,0);
+  cam.position.set(G.cx-1+sx,G.cy+3.6+sy,17.5);cam.lookAt(G.cx,G.cy+3.3,0);
   G.clouds.position.set(cam.position.x*.92,cam.position.y*.9,0);
   G.sunSpr.position.set(cam.position.x+130,cam.position.y+10+df*85,-900);G.sunSpr.material.color.setRGB(...mixA([1,.96,.7],[1,.5,.2],clamp((.35-df)/.35,0,1)));
   G.sun.position.set(px-28,py+48,12);G.sun.target.position.set(px,py,0);G.sun.target.updateMatrixWorld();
@@ -1578,12 +1584,12 @@ function drawHUD(R){
   for(const b of R.rolls){if(b.warn>0&&Math.floor(gt*8)%2){panel(W-216,H/2-28,196,56);txt('⚠ 굴러오는 바위!',W-118,H/2-8,16,'#ff8a80','center',1);txt('점프로 넘으세요 →',W-118,H/2+14,12,'#fff','center')}}
   if(R.stam<24&&R.stam>0&&Math.floor(gt*4)%2){ctx.fillStyle='rgba(255,60,60,.1)';ctx.fillRect(0,0,W,H)}
   // 토스트
-  let ty=H-150;
+  let ty=120;
   toasts.slice().reverse().forEach((t,i)=>{const a=Math.min(1,(t.max-t.t)*2,t.t*6+.2);ctx.globalAlpha=a;
     ctx.font=`bold ${t.big?17:14}px ${EMOJI}`;const w=ctx.measureText(t.text).width+26,h=t.big?34:28;
-    ctx.fillStyle=t.big?'rgba(20,20,30,.85)':'rgba(15,25,35,.7)';rr(W/2-w/2,ty-i*38-h/2,w,h,12);ctx.fill();
+    ctx.fillStyle=t.big?'rgba(20,20,30,.85)':'rgba(15,25,35,.7)';rr(W/2-w/2,ty+i*38-h/2,w,h,12);ctx.fill();
     if(t.big){ctx.strokeStyle=t.color;ctx.lineWidth=2;ctx.stroke()}
-    txt(t.text,W/2,ty-i*38,t.big?17:14,t.color,'center',1);ctx.globalAlpha=1});
+    txt(t.text,W/2,ty+i*38,t.big?17:14,t.color,'center',1);ctx.globalAlpha=1});
   // 진행 바 (고도 프로필)
   const px=170,pw=620,py=H-32,ph=22;panel(px-10,py-18,pw+20,ph+28);
   ctx.beginPath();ctx.moveTo(px,py+ph);const N=80;
