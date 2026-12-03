@@ -99,9 +99,10 @@ body,.btn,.tab,.logo,.stats,.sbtn,button,.badge{font-family:'Jua','Gowun Dodum',
 @keyframes steam{0%{opacity:0;transform:translateY(0)}30%{opacity:.8}100%{opacity:0;transform:translateY(-70px) scale(1.5)}}
 .sbar{width:300px;height:16px;border-radius:9px;background:rgba(0,0,0,.2);overflow:hidden;border:2px solid #fff}
 .sbar i{display:block;height:100%;background:linear-gradient(90deg,#ff8a65,#ffd54f,#81c784);border-radius:9px;transition:width .4s}
-.meals{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;width:850px;margin-top:4px}
+.srow{display:flex;gap:16px;align-items:flex-start;margin-top:4px}.sright{width:540px;text-align:left}.sright .sbar{width:100%}
+.meals{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
 .meal{background:#fffaf2;border-radius:16px;border:3px solid #fff;padding:5px 9px;display:flex;gap:9px;align-items:center;color:#4a3a2a;box-shadow:0 4px 0 rgba(0,0,0,.16)}
-.meal .e{font-size:30px}.meal b{font-weight:400;font-size:15px}.meal small{display:block;font-size:11px;color:#7a6a5a}
+.meal .e{font-size:26px}.meal b{font-weight:400;font-size:15px}.meal small{display:block;font-size:11px;color:#7a6a5a}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 </head>
@@ -571,27 +572,85 @@ const MEALS=[
  {e:'🍲',name:'라면+김밥 세트',price:6000,st:75,sec:20,desc:'든든한 한 끼!'},
  {e:'🍱',name:'한식 도시락',price:8500,st:100,sec:24,desc:'체력 가득 충전!'},
  {e:'🛌',name:'쉬었다 가기',price:0,st:25,sec:25,desc:'무료! 대신 시간이 조금 흘러요',rest:1}];
-let shelterMsg='';
+let shelterMsg='',sv=null,eating=null;
 function mealVals(m){const lb=has('lunchbox')&&!m.rest;return{st:Math.round(m.st*(lb?1.25:1)*(has('bottle')&&m.rest?1.3:1)),sec:Math.round(m.sec*(lb?.8:1))}}
-function enterShelter(){const R=run;if(state!=='play'||!R||!R.bench)return;state='shelter';for(const k in keys)keys[k]=0;R.p.vx=0;sfx('buy');shelterMsg='';renderShelter();
+/* 쉼터 3D 먹방 장면 */
+function initShelterView(){if(sv)return sv;
+  const c=document.createElement('canvas');c.style.cssText='position:relative;width:340px;height:330px;border-radius:22px;border:4px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.16);display:block;background:#f2c88f';
+  const r=new THREE.WebGLRenderer({canvas:c,antialias:true});r.setPixelRatio(1.5);r.setSize(340,330,false);
+  const sc=new THREE.Scene();sc.background=new THREE.Color(0xf6d9a8);
+  const cam=new THREE.PerspectiveCamera(32,340/330,.1,50);cam.position.set(0,2.2,7);cam.lookAt(0,1.6,0);
+  sc.add(new THREE.HemisphereLight(0xfff2dc,0x9a6a40,1.05));const dl=new THREE.DirectionalLight(0xffe2b0,.7);dl.position.set(2,5,5);sc.add(dl);
+  const B=(w,h,d,col,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:col}));m.position.set(x,y,z);sc.add(m);return m};
+  B(10,.2,7,'#a8703f',0,-.1,0);B(10,6,.2,'#e6b97f',0,2.8,-1.7);
+  for(let i=-4;i<=4;i++)B(.04,6,.02,'#cf9a60',i*1.1,2.8,-1.59);
+  B(1.7,1.4,.06,'#bfe6ff',-2.2,2.8,-1.56);B(1.9,.1,.1,'#8d6240',-2.2,2.8,-1.52);B(.1,1.5,.1,'#8d6240',-2.2,2.8,-1.52);
+  B(1.9,.1,.1,'#8d6240',-2.2,3.52,-1.52);B(1.9,.1,.1,'#8d6240',-2.2,2.08,-1.52);B(.1,1.5,.1,'#8d6240',-3.12,2.8,-1.52);B(.1,1.5,.1,'#8d6240',-1.28,2.8,-1.52);
+  const stool=new THREE.Mesh(new THREE.CylinderGeometry(.62,.55,.6,16),new THREE.MeshLambertMaterial({color:'#b98852'}));stool.position.set(0,.3,-.15);sc.add(stool);
+  B(2.8,.14,1.1,'#d9ae7c',0,.98,1.2);for(const sx of [-1,1])for(const sz of [-1,1])B(.14,.95,.14,'#8d6240',sx*1.25,.48,1.2+sz*.42);
+  const plate=new THREE.Mesh(new THREE.CylinderGeometry(.5,.42,.05,20),new THREE.MeshLambertMaterial({color:'#ffffff'}));plate.position.set(0,1.08,1.2);sc.add(plate);
+  const lan=makeSprite('🏮',.8);lan.position.set(2.3,3.4,-1.4);sc.add(lan);
+  const w1=makeSprite('☁️',.9);w1.position.set(-2.4,2.9,-1.45);sc.add(w1);
+  const food=makeSprite('🍜',.75);sc.add(food);const hands=[0,1].map(()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.2,14,12),new THREE.MeshLambertMaterial({color:'#ffd2a6'}));m.visible=false;sc.add(m);return m});
+  sv={c,r,sc,cam,hk:null,food,hands,fx:[],t:0,fxT:0,fxT2:0};return sv}
+function svSpawn(e,x,y,z,size,vy,life){const s=makeSprite(e,size);s.position.set(x,y,z);sv.sc.add(s);sv.fx.push({s,vy,vx:(Math.random()-.5)*.5,life,max:life})}
+const FOOD_T=new THREE.Vector3(0,1.42,1.2),FOOD_M=new THREE.Vector3(0,1.62,1.02);
+function tickShelter(dt){if(!sv||!sv.hk)return;sv.t+=dt;const t=sv.t,h=sv.hk,e=eating,m=e&&e.m;
+  let lift=0,open=0,chew=0,fsc=1,rest=0;
+  if(e){e.t+=dt;const u=Math.min(1,e.t/e.dur);
+    if(m.rest){rest=1;fsc=0}
+    else{const n=e.bites,bi=Math.min(n-1,Math.floor(u*n)),f=Math.min(1,u*n-bi),ez=x=>x*x*(3-2*x);
+      if(f<.38)lift=ez(f/.38);else if(f<.58)lift=1;else if(f<.82)lift=1-ez((f-.58)/.24);
+      open=f>.26&&f<.5?1:0;chew=f>.5?1:0;fsc=1-(bi+(f>.5?1:0))/n}
+    const sh=e.from+(e.v.st*(m.warm?0:1))*u;const bi2=document.getElementById('sbari');if(bi2)bi2.style.width=Math.min(100,Math.round(sh))+'%';
+    const tx=document.getElementById('sbtx');if(tx)tx.textContent=Math.round(Math.min(100,sh));
+    if(u>=1)finishMeal()}
+  poseHiker(h,{sit:true,t,sw:0});
+  const br=Math.sin(t*2.2)*.012;h.upper.position.y+=br;
+  for(let i=0;i<2;i++){h.arms[i].rotation.x=-.8-lift*1.15;h.arms[i].rotation.z=(i?-1:1)*(.06+lift*.55)}
+  const cs=chew?Math.abs(Math.sin(t*13)):0;
+  h.head.rotation.x=chew?Math.sin(t*13)*.05:open?-.12:0;h.head.rotation.z=rest?Math.sin(t*1.3)*.16:(chew?Math.sin(t*6.5)*.05:Math.sin(t*1.6)*.02);
+  if(rest)h.head.rotation.x=.18+Math.sin(t*1.3)*.03;
+  if(h.moO)h.moO.scale.set(1.3,open?1.7:chew?.1+cs*.9:rest?.35+Math.sin(t*1.3)*.2:.01,.6);
+  for(const c of h.cheeks){if(!c.userData.b)c.userData.b=c.scale.clone();const k=1+(chew?.35*cs:open?0:0);c.scale.set(c.userData.b.x*k,c.userData.b.y*k,c.userData.b.z*k)}
+  const fd=sv.food;fd.visible=!!e&&!rest&&fsc>.04;sv.hands.forEach((hd,i)=>{hd.visible=fd.visible;hd.position.set(fd.position.x+(i?.38:-.38)*(1-.25*lift),fd.position.y-.12,fd.position.z+.12)});
+  if(e&&!rest){fd.position.lerpVectors(FOOD_T,FOOD_M,lift);fd.position.y+=Math.sin(t*10)*.01*chew;const sz=.75*(.55+.45*fsc);fd.scale.set(sz,sz,1)}
+  sv.fxT-=dt;if(sv.fxT<=0){sv.fxT=.4;
+    if(e&&!rest&&(m.warm||['🍜','🍲','🍢'].includes(m.e)))svSpawn('♨️',FOOD_T.x+(Math.random()-.5)*.4,1.75,1.2,.45,.5,1.5);
+    if(rest)svSpawn('💤',.5,2.9,.5,.5,.45,2.2)}
+  sv.fxT2-=dt;if(sv.fxT2<=0&&chew){sv.fxT2=.3;svSpawn(Math.random()<.5?'✨':'💗',(Math.random()-.5)*1.7,2.5+Math.random()*.7,.8,.34,.5,1)}
+  for(let i=sv.fx.length-1;i>=0;i--){const f=sv.fx[i];f.life-=dt;f.s.position.y+=f.vy*dt;f.s.position.x+=f.vx*dt;f.s.material.opacity=Math.max(0,Math.min(1,f.life/f.max*1.6));
+    if(f.life<=0){sv.sc.remove(f.s);f.s.material.dispose();sv.fx.splice(i,1)}}
+  sv.r.render(sv.sc,sv.cam)}
+function enterShelter(){const R=run;if(state!=='play'||!R||!R.bench)return;state='shelter';for(const k in keys)keys[k]=0;R.p.vx=0;sfx('buy');shelterMsg='';eating=null;
+  initShelterView();if(sv.hk)sv.sc.remove(sv.hk.root);sv.hk=buildHiker(save.outfit,gearOpts());sv.hk.root.scale.setScalar(HIKER_S*1.3);sv.hk.root.position.set(0,.04,-.1);sv.sc.add(sv.hk.root);sv.food.visible=false;
+  renderShelter();
   const s=document.getElementById('shelter');s.classList.remove('hidden');void s.offsetWidth;s.classList.add('show')}
-function exitShelter(){if(state!=='shelter')return;state='play';const s=document.getElementById('shelter');s.classList.remove('show');setTimeout(()=>{if(state!=='shelter')s.classList.add('hidden')},380)}
-function renderShelter(){const R=run,s=document.getElementById('shelter'),wf=weatherFx(R);
+function exitShelter(){if(state!=='shelter')return;if(eating)finishMeal();if(state!=='shelter')return;state='play';const s=document.getElementById('shelter');s.classList.remove('show');setTimeout(()=>{if(state!=='shelter')s.classList.add('hidden')},380)}
+function renderShelter(){const R=run,s=document.getElementById('shelter');
+  const busy=!!eating;
   const meals=MEALS.map((m,i)=>{const v=mealVals(m),poor=save.money<m.price,full=R.stam>=99&&!m.warm;
-    return `<div class="meal"><div class="e">${m.e}</div><div style="flex:1"><b>${m.name}</b><small>${m.desc}</small><small>${m.price?won(m.price):'무료'} · ${m.warm?'🔥 체온 UP':'체력 +'+v.st} · ⏱ ${v.sec}초</small></div><button class="btn sm" data-meal="${i}" ${poor||full?'disabled':''}>${poor?'돈 부족':full?'배불러요':'먹기'}</button></div>`}).join('');
-  s.innerHTML=`<div class="hut">🏠</div><span class="steam" style="left:410px;top:20px">♨️</span><span class="steam" style="left:500px;top:30px;animation-delay:1.2s">♨️</span>
-  <h2>⛺ ${R.map.name} 쉼터</h2>
-  <div style="font-size:13px;color:#6a3d1c;margin:2px 0 6px">${R.weather.on?`밖은 ${WX[R.S.hazard].name} 중 — 식사하며 지나가길 기다려요`:'따뜻한 쉼터에서 한숨 돌려요'}</div>
-  <div class="sbar"><i style="width:${Math.round(R.stam)}%"></i></div>
-  <div style="font-size:14px;color:#5a3512;margin:5px 0">💪 체력 ${Math.round(R.stam)}/100 · 💰 ${won(save.money)} · ⏳ 일몰까지 ${Math.max(0,Math.ceil(R.day))}초${R.warm>0?' · 🔥 체온 UP':''}</div>
-  <div class="meals">${meals}</div>
-  <div style="min-height:18px;margin-top:4px;font-size:14px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)">${shelterMsg}</div>
-  <button class="btn" data-sh="out" style="margin-top:4px">🥾 다시 출발하기 (E)</button>`}
+    return `<div class="meal"><div class="e">${m.e}</div><div style="flex:1;min-width:0"><b>${m.name}</b><small>${m.price?won(m.price):'무료'} · ${m.warm?'🔥 체온 UP':'체력 +'+v.st} · ⏱ ${v.sec}초</small></div><button class="btn sm" data-meal="${i}" ${poor||full||busy?'disabled':''}>${poor?'돈 부족':full?'배불러요':'먹기'}</button></div>`}).join('');
+  s.innerHTML=`<h2>⛺ ${R.map.name} 쉼터</h2>
+  <div class="srow"><div id="svwrap"></div><div class="sright">
+  <div style="font-size:13px;color:#6a3d1c;margin-bottom:5px">${R.weather.on?`밖은 ${WX[R.S.hazard].name} 중 — 식사하며 지나가길 기다려요`:'따뜻한 쉼터에서 한숨 돌려요'}</div>
+  <div class="sbar"><i id="sbari" style="width:${Math.round(R.stam)}%"></i></div>
+  <div style="font-size:14px;color:#5a3512;margin:5px 0 7px">💪 체력 <span id="sbtx">${Math.round(R.stam)}</span>/100 · 💰 ${won(save.money)} · ⏳ ${Math.max(0,Math.ceil(R.day))}초${R.warm>0?' · 🔥':''}</div>
+  <div class="meals">${meals}</div></div></div>
+  <div style="min-height:20px;margin-top:6px;font-size:15px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.4)">${shelterMsg}</div>
+  <button class="btn" data-sh="out" style="margin-top:4px">🥾 다시 출발하기 (E)</button>`;
+  document.getElementById('svwrap').appendChild(initShelterView().c)}
 document.getElementById('shelter').addEventListener('click',e=>{const b=e.target.closest('[data-meal],[data-sh]');if(!b)return;if(b.dataset.sh)exitShelter();else eatMeal(+b.dataset.meal)});
-function eatMeal(i){const R=run,m=MEALS[i],v=mealVals(m);if(!R||state!=='shelter'||save.money<m.price)return;
+function eatMeal(i){const R=run,m=MEALS[i],v=mealVals(m);if(!R||state!=='shelter'||eating||save.money<m.price)return;
   if(R.stam>=99&&!m.warm){shelterMsg='이미 배가 불러요 😋';renderShelter();return}
-  save.money-=m.price;R.spent=(R.spent||0)+m.price;R.stam=Math.min(100,R.stam+v.st);if(m.warm)R.warm=m.warm;advance(v.sec);persist();sfx('eat');
-  shelterMsg=`${m.e} ${m.name} 냠냠!${m.warm?' 몸이 따뜻해졌어요':' 체력 +'+v.st}  (시간 ${v.sec}초 흐름)`;renderShelter();
+  save.money-=m.price;R.spent=(R.spent||0)+m.price;persist();sfx('eat');
+  eating={i,m,v,t:0,dur:m.rest?5:Math.min(7,2.6+v.sec*.17),bites:m.rest?1:(v.sec>=18?5:v.sec>=8?4:3),from:R.stam};
+  sv.food.material.map=emojiTex(m.e);sv.food.material.needsUpdate=true;
+  shelterMsg=`${m.e} ${m.name} ${m.rest?'쿨쿨…😴':'냠냠… 😋'}`;renderShelter()}
+function finishMeal(){const e=eating,R=run;if(!e||!R)return;eating=null;const m=e.m,v=e.v;
+  R.stam=Math.min(100,R.stam+v.st);if(m.warm)R.warm=m.warm;advance(v.sec);
+  if(sv)for(let k=0;k<4;k++)svSpawn('💕',(k-1.5)*.55,2.6,.6,.45,.6,1.6);
+  shelterMsg=`${m.e} ${m.name} 잘 먹었습니다!${m.warm?' 몸이 따뜻해졌어요':' 체력 +'+v.st}  (시간 ${v.sec}초 흐름)`;renderShelter();
   if(R.day<=0)exitShelter()}
 function slipMul(R){const t=R.S.slip,g=has('gaiters')?.75:1;if(t==='ice')return has('crampons')?0:(has('boots')?.6:1)*g;return (has('boots')?.4:1)*g}
 
@@ -839,33 +898,33 @@ const HIKER_S=1.25;
 function buildHiker(o,gx){
   gx=gx||{};
   const top=cget('top',o.top),pn=cget('pants',o.pants),sh=cget('shoes',o.shoes),hr=cget('hair',o.hair),sk=cget('skin',o.skin),ht=cget('hat',o.hat),ac=cget('acc',o.acc);
-  const HY=.42,root=new THREE.Group(),upper=new THREE.Group();upper.position.y=HY;root.add(upper);
-  const legs=[],arms=[];
+  const HY=.4,root=new THREE.Group(),upper=new THREE.Group();upper.position.y=HY;root.add(upper);
+  const legs=[],arms=[],cheeks=[];
   const S_=(r,c,sx,sy,sz,x,y,z,p)=>{const m=mk(new THREE.SphereGeometry(r,18,14),c);m.scale.set(sx,sy,sz);m.position.set(x,y,z);(p||root).add(m);return m};
   const puff=top.puffy?.05:0;
   // ── 다리 (짧고 통통) ──
   for(const sx of [-1,1]){
-    const p=new THREE.Group();p.position.set(sx*.13,HY,0);
-    const pl=pn.short?.17:.3,fat=pn.fat?.03:0;
-    const th=mk(new THREE.CylinderGeometry(.105+fat,.1+fat,pl,14),pn.color);th.position.y=-pl/2;p.add(th);
-    if(pn.short){const ca=mk(new THREE.CylinderGeometry(.088,.082,.2,12),sk.color);ca.position.y=-pl-.09;p.add(ca)}
-    if(gx.gaiters){const ga=mk(new THREE.CylinderGeometry(.108,.114,.12,12),'#546e7a');ga.position.y=-.3;p.add(ga)}
-    if(sh.sandal){S_(.12,sk.color,1,.55,1.5,0,-.33,.05,p);S_(.1,sh.color,1.1,.3,.9,0,-.27,.04,p)}
-    else{S_(.13,sh.color,1.05,.8,1.5,0,-.31,.05,p);
-      const so=mk(new THREE.CylinderGeometry(.14,.14,.03,16),'#f6f2ea');so.scale.set(1,1,1.5);so.position.set(0,-.41,.06);p.add(so)}
-    if(sh.tall){const hh=sh.tall==='boot'?.3:.18,sf=mk(new THREE.CylinderGeometry(.112,.127,hh,12),sh.color);sf.position.y=-.33+hh/2;p.add(sf);const cuff=new THREE.Mesh(new THREE.CylinderGeometry(.128,.128,.04,12),mat('#ffffff'));cuff.position.y=-.33+hh;p.add(cuff)}
-    if(gx.crampons){for(let i=0;i<4;i++){const sp=new THREE.Mesh(new THREE.ConeGeometry(.014,.05,4),mat('#b0bec5'));sp.position.set((i%2-.5)*.1,-.45,.02+(i>>1)*.14);sp.rotation.x=Math.PI;p.add(sp)}}
+    const p=new THREE.Group();p.position.set(sx*.15,HY,0);
+    const pl=pn.short?.12:.24,fat=pn.fat?.03:0;
+    const th=mk(new THREE.CylinderGeometry(.125+fat,.118+fat,pl,14),pn.color);th.position.y=-pl/2;p.add(th);
+    if(pn.short){const ca=mk(new THREE.CylinderGeometry(.1,.094,.18,12),sk.color);ca.position.y=-pl-.09;p.add(ca)}
+    if(gx.gaiters){const ga=mk(new THREE.CylinderGeometry(.13,.135,.12,12),'#546e7a');ga.position.y=-.22;p.add(ga)}
+    if(sh.sandal){S_(.14,sk.color,1,.55,1.5,0,-.35,.05,p);S_(.12,sh.color,1.1,.3,.9,0,-.29,.04,p)}
+    else{S_(.15,sh.color,1.05,.8,1.45,0,-.29,.05,p);
+      const so=mk(new THREE.CylinderGeometry(.16,.16,.03,16),'#f6f2ea');so.scale.set(1,1,1.5);so.position.set(0,-.39,.06);p.add(so)}
+    if(sh.tall){const hh=sh.tall==='boot'?.3:.18,sf=mk(new THREE.CylinderGeometry(.13,.145,hh,12),sh.color);sf.position.y=-.29+hh/2;p.add(sf);const cuff=new THREE.Mesh(new THREE.CylinderGeometry(.148,.148,.04,12),mat('#ffffff'));cuff.position.y=-.29+hh;p.add(cuff)}
+    if(gx.crampons){for(let i=0;i<4;i++){const sp=new THREE.Mesh(new THREE.ConeGeometry(.014,.05,4),mat('#b0bec5'));sp.position.set((i%2-.5)*.12,-.43,.02+(i>>1)*.14);sp.rotation.x=Math.PI;p.add(sp)}}
     root.add(p);legs.push(p)}
-  if(pn.skirt){const sk3=mk(new THREE.CylinderGeometry(.2,.4,.24,20),pn.color);sk3.position.y=HY-.08;root.add(sk3)}
+  if(pn.skirt){const sk3=mk(new THREE.CylinderGeometry(.24,.46,.24,20),pn.color);sk3.position.y=HY-.08;root.add(sk3)}
   // ── 몸통 (동글동글) ──
-  if(top.coat){const sk2=mk(new THREE.CylinderGeometry(.27+puff,.38+puff,.34,20),top.color);sk2.position.y=-.03;upper.add(sk2);const hem=new THREE.Mesh(new THREE.TorusGeometry(.38+puff,.025,8,24),mat(top.acc));hem.rotation.x=Math.PI/2;hem.position.y=-.2;upper.add(hem)}
-  if(top.cape){const cp=mk(new THREE.CylinderGeometry(.22,.46,.5,18),top.color,{transparent:true,opacity:top.id==='top_rainclear'?.72:1});cp.position.y=.14;upper.add(cp)}
-  S_(.3+puff,top.color,1,.86,.9,0,.22,0,upper);
-  const band=new THREE.Mesh(new THREE.TorusGeometry(.262+puff,.028,8,22),mat(top.acc));band.rotation.x=Math.PI/2;band.position.y=.08;upper.add(band);
-  if(top.puffy){const b2=band.clone();b2.position.y=.27;upper.add(b2)}
-  if(top.hood){const hd0=new THREE.Mesh(new THREE.TorusGeometry(.3,.09,10,22),mat(top.color));hd0.rotation.x=Math.PI/2;hd0.position.y=.42;upper.add(hd0);S_(.26,top.color,1,.8,.6,0,.55,-.26,upper)}
+  if(top.coat){const sk2=mk(new THREE.CylinderGeometry(.33+puff,.45+puff,.34,20),top.color);sk2.position.y=-.03;upper.add(sk2);const hem=new THREE.Mesh(new THREE.TorusGeometry(.45+puff,.025,8,24),mat(top.acc));hem.rotation.x=Math.PI/2;hem.position.y=-.2;upper.add(hem)}
+  if(top.cape){const cp=mk(new THREE.CylinderGeometry(.26,.54,.5,18),top.color,{transparent:true,opacity:top.id==='top_rainclear'?.72:1});cp.position.y=.14;upper.add(cp)}
+  S_(.37+puff,top.color,1,.9,.93,0,.2,0,upper);
+  const band=new THREE.Mesh(new THREE.TorusGeometry(.325+puff,.03,8,24),mat(top.acc));band.rotation.x=Math.PI/2;band.position.y=.05;upper.add(band);
+  if(top.puffy){const b2=band.clone();b2.position.y=.3;upper.add(b2)}
+  if(top.hood){const hd0=new THREE.Mesh(new THREE.TorusGeometry(.35,.1,10,22),mat(top.color));hd0.rotation.x=Math.PI/2;hd0.position.y=.46;upper.add(hd0);S_(.3,top.color,1,.8,.6,0,.62,-.3,upper)}
   // ── 머리 (크고 동그랗게) ──
-  const head=new THREE.Group();head.position.y=.88;upper.add(head);
+  const head=new THREE.Group();head.position.y=.93;upper.add(head);
   const hd=mk(new THREE.SphereGeometry(.5,30,22),sk.color);hd.scale.set(1.06,.95,1);head.add(hd);
   const hcap=mk(new THREE.SphereGeometry(.52,26,14,0,Math.PI*2,0,Math.PI*.52),hr.color);hcap.position.set(0,.02,-.03);hcap.rotation.x=-.28;head.add(hcap);
   S_(.5,hr.color,1.04,.95,.8,0,-.03,-.15,head);
@@ -873,10 +932,10 @@ function buildHiker(o,gx){
   for(const sx of [-1,1]){
     const e=new THREE.Mesh(new THREE.SphereGeometry(.062,14,12),mat('#2a1d1a'));e.scale.set(.9,1.25,.55);e.position.set(sx*.2,-.05,.462);head.add(e);
     const hl=new THREE.Mesh(new THREE.SphereGeometry(.02,8,6),mat('#fff'));hl.position.set(sx*.2+.016,-.012,.488);head.add(hl);
-    S_(.085,'#ff9aa8',1.35,.8,.35,sx*.32,-.15,.36,head);
+    cheeks.push(S_(.09,'#ff9aa8',1.35,.8,.35,sx*.32,-.15,.36,head));
     S_(.09,sk.color,.6,1,.8,sx*.53,-.06,0,head)}
   S_(.03,'#e6a38c',1,.8,.8,0,-.09,.495,head);
-  const mouth=new THREE.Mesh(new THREE.TorusGeometry(.05,.012,6,14,Math.PI),mat('#9a4a45'));mouth.rotation.z=Math.PI;mouth.position.set(0,-.145,.478);head.add(mouth);
+  const mouth=new THREE.Mesh(new THREE.TorusGeometry(.05,.012,6,14,Math.PI),mat('#9a4a45'));mouth.rotation.z=Math.PI;mouth.position.set(0,-.145,.478);head.add(mouth);const moO=S_(.055,'#7a2f35',1,.01,.5,0,-.15,.476,head);
   const hg=makeHat(ht);hg.position.set(0,.16,0);hg.scale.setScalar(2.3);head.add(hg);
   if(gx.lamp){const l=new THREE.Mesh(new THREE.BoxGeometry(.14,.1,.07),mat('#fdd835'));l.position.set(0,.4,.44);l.rotation.x=-.5;head.add(l)}
   // ── 소품 ──
@@ -885,30 +944,30 @@ function buildHiker(o,gx){
       if(ac.style==='glasses'){const r=new THREE.Mesh(new THREE.TorusGeometry(.105,.014,8,18),mat('#37474f'));r.position.set(sx*.2,-.045,.485);head.add(r)}
       else{const l=new THREE.Mesh(new THREE.SphereGeometry(.13,14,10),mat(ac.style==='heart'?'#e91e63':'#17171a'));l.position.set(sx*.2,-.04,.455);l.scale.set(1,.85,.35);head.add(l)}}
     const br=new THREE.Mesh(new THREE.BoxGeometry(.1,.016,.016),mat('#37474f'));br.position.set(0,-.04,.5);head.add(br)}
-  if(ac.style==='scarf'){const t=new THREE.Mesh(new THREE.TorusGeometry(.3,.085,10,22),mat(ac.color));t.rotation.x=Math.PI/2;t.position.y=.43;upper.add(t);const tl=mk(new THREE.BoxGeometry(.14,.32,.06),ac.color);tl.position.set(.14,.24,.27);tl.rotation.z=.1;upper.add(tl)}
+  if(ac.style==='scarf'){const t=new THREE.Mesh(new THREE.TorusGeometry(.35,.09,10,22),mat(ac.color));t.rotation.x=Math.PI/2;t.position.y=.43;upper.add(t);const tl=mk(new THREE.BoxGeometry(.14,.32,.06),ac.color);tl.position.set(.14,.24,.27);tl.rotation.z=.1;upper.add(tl)}
   if(ac.style==='earmuff'||ac.style==='phones'){const hb2=new THREE.Mesh(new THREE.TorusGeometry(.53,.035,8,22,Math.PI),mat(ac.style==='phones'?ac.color:'#e0e0e0'));hb2.position.y=.0;head.add(hb2);for(const sx of [-1,1]){const m2=mk(new THREE.SphereGeometry(.16,12,10),ac.color);m2.scale.set(.7,1,1);m2.position.set(sx*.55,-.06,0);head.add(m2)}}
-  if(ac.style==='neck'){const t=new THREE.Mesh(new THREE.TorusGeometry(.3,.12,10,22),mat(ac.color));t.rotation.x=Math.PI/2;t.position.y=.44;upper.add(t)}
+  if(ac.style==='neck'){const t=new THREE.Mesh(new THREE.TorusGeometry(.35,.13,10,22),mat(ac.color));t.rotation.x=Math.PI/2;t.position.y=.44;upper.add(t)}
   if(ac.style==='mask'){const m3=mk(new THREE.SphereGeometry(.28,14,10),ac.color);m3.scale.set(1.15,.6,.7);m3.position.set(0,-.2,.34);head.add(m3)}
   if(ac.style==='umbrella'){const ug=new THREE.Group(),can=mk(new THREE.SphereGeometry(1,22,10,0,Math.PI*2,0,Math.PI/2),ac.color);can.scale.set(1,.5,1);ug.add(can);const ring=new THREE.Mesh(new THREE.TorusGeometry(1,.03,6,28),mat('#fff'));ring.rotation.x=Math.PI/2;ug.add(ring);const stk=new THREE.Mesh(new THREE.CylinderGeometry(.022,.022,.6,6),mat('#6d4c41'));stk.position.y=-.25;ug.add(stk);ug.position.set(0,.85,0);head.add(ug)}
   if(ac.style==='ribbon'){const gp=new THREE.Group();for(const sx of [-1,1]){const w=mk(new THREE.ConeGeometry(.14,.28,3),ac.color);w.rotation.z=sx*Math.PI/2;w.position.set(sx*.14,0,0);gp.add(w)}gp.add(mk(new THREE.SphereGeometry(.07,10,8),ac.color));gp.position.set(.34,.38,.2);head.add(gp)}
-  if(ac.style==='bandana'){const t=new THREE.Mesh(new THREE.TorusGeometry(.3,.06,10,22),mat(ac.color));t.rotation.x=Math.PI/2;t.position.y=.43;upper.add(t);const c=mk(new THREE.ConeGeometry(.16,.26,3),ac.color);c.rotation.x=Math.PI;c.position.set(0,.3,.27);upper.add(c)}
+  if(ac.style==='bandana'){const t=new THREE.Mesh(new THREE.TorusGeometry(.35,.065,10,22),mat(ac.color));t.rotation.x=Math.PI/2;t.position.y=.43;upper.add(t);const c=mk(new THREE.ConeGeometry(.16,.26,3),ac.color);c.rotation.x=Math.PI;c.position.set(0,.3,.27);upper.add(c)}
   // ── 팔 (짧고 동글) ──
   for(const sx of [-1,1]){
-    const a=new THREE.Group();a.position.set(sx*.31,.34,0);
-    const slen=top.sl==='short'?.1:top.sl==='none'?.02:.24;
-    const sl=mk(new THREE.CylinderGeometry(.085+puff*.6,.078+puff*.6,slen,12),top.color);sl.position.y=-slen/2;a.add(sl);
-    if(slen<.24){const bare=.24-slen,ca=mk(new THREE.CylinderGeometry(.075,.07,bare,12),sk.color);ca.position.y=-slen-bare/2;a.add(ca);if(top.sl==='none'){S_(.095,top.color,1,.9,1,0,0,0,a)}}
-    S_(.1,gx.gloves?'#e53935':sk.color,1,1,1,0,-.29,0,a);
-    if(gx.poles){const pole=mk(new THREE.CylinderGeometry(.018,.012,.9,6),'#90a4ae');pole.position.set(0,-.55,.04);pole.rotation.x=-.2;a.add(pole);const gr=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.14,8),mat('#e53935'));gr.position.set(0,-.28,0);a.add(gr)}
+    const a=new THREE.Group();a.position.set(sx*.37,.3,0);
+    const slen=top.sl==='short'?.09:top.sl==='none'?.02:.2;
+    const sl=mk(new THREE.CylinderGeometry(.105+puff*.6,.097+puff*.6,slen,12),top.color);sl.position.y=-slen/2;a.add(sl);
+    if(slen<.2){const bare=.2-slen,ca=mk(new THREE.CylinderGeometry(.09,.084,bare,12),sk.color);ca.position.y=-slen-bare/2;a.add(ca);if(top.sl==='none'){S_(.115,top.color,1,.9,1,0,0,0,a)}}
+    S_(.12,gx.gloves?'#e53935':sk.color,1,1,1,0,-.25,0,a);
+    if(gx.poles){const pole=mk(new THREE.CylinderGeometry(.018,.012,.9,6),'#90a4ae');pole.position.set(0,-.55,.04);pole.rotation.x=-.2;a.add(pole);const gr=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.14,8),mat('#e53935'));gr.position.set(0,-.24,0);a.add(gr)}
     a.rotation.z=-sx*.14;upper.add(a);arms.push(a)}
   // ── 배낭·장비 ──
-  const pk=mk(new THREE.BoxGeometry(.5,gx.pack?.62:.46,gx.pack?.24:.2),gx.pack?'#e65100':'#8d6e63');pk.position.set(0,.26,-.31);upper.add(pk);
-  if(gx.pack){const roll=mk(new THREE.CylinderGeometry(.1,.1,.46,12),'#455a64');roll.rotation.z=Math.PI/2;roll.position.set(0,.62,-.31);upper.add(roll)}
-  for(const sx of [-1,1]){const st=new THREE.Mesh(new THREE.BoxGeometry(.06,.4,.02),mat('#37474f'));st.position.set(sx*.14,.26,.265);st.rotation.x=.08;upper.add(st)}
-  if(gx.binos){const g=new THREE.Group();for(const sx of [-1,1]){const c=mk(new THREE.CylinderGeometry(.045,.052,.15,10),'#263238');c.rotation.x=Math.PI/2;c.position.x=sx*.06;g.add(c)}g.position.set(0,.3,.29);upper.add(g)}
-  if(gx.camera){const c=mk(new THREE.BoxGeometry(.16,.11,.08),'#37474f');c.position.set(.18,.12,.28);upper.add(c);const ln=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.03,10),mat('#90caf9'));ln.rotation.x=Math.PI/2;ln.position.set(.18,.12,.33);upper.add(ln)}
+  const pk=mk(new THREE.BoxGeometry(.58,gx.pack?.62:.46,gx.pack?.26:.22),gx.pack?'#e65100':'#8d6e63');pk.position.set(0,.24,-.37);upper.add(pk);
+  if(gx.pack){const roll=mk(new THREE.CylinderGeometry(.1,.1,.46,12),'#455a64');roll.rotation.z=Math.PI/2;roll.position.set(0,.6,-.37);upper.add(roll)}
+
+  if(gx.binos){const g=new THREE.Group();for(const sx of [-1,1]){const c=mk(new THREE.CylinderGeometry(.045,.052,.15,10),'#263238');c.rotation.x=Math.PI/2;c.position.x=sx*.06;g.add(c)}g.position.set(0,.28,.36);upper.add(g)}
+  if(gx.camera){const c=mk(new THREE.BoxGeometry(.16,.11,.08),'#37474f');c.position.set(.22,.1,.35);upper.add(c);const ln=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.03,10),mat('#90caf9'));ln.rotation.x=Math.PI/2;ln.position.set(.22,.1,.4);upper.add(ln)}
   root.scale.setScalar(HIKER_S);
-  return {root,upper,head,legs,arms,hy:HY};
+  return {root,upper,head,legs,arms,hy:HY,moO,cheeks};
 }
 function poseHiker(h,s){
   const sw=s.sw||0;
@@ -1700,6 +1759,7 @@ let last=performance.now();
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;fdt=dt;
   if(state==='play')update(dt);
   else if(state==='rescue')rescueTick(dt);
+  else if(state==='shelter'){gt+=dt;try{tickShelter(dt)}catch(e){console.error(e)}}
   stage.style.cursor=state==='play'?'crosshair':'';
   if(run&&G&&state!=='menu')render();
   else if(state==='menu'&&ui.tab==='wardrobe'){gt+=dt;try{tickPreview(dt)}catch(e){}}
