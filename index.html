@@ -986,8 +986,8 @@ function buildHiker(o,gx){
   root.scale.setScalar(HIKER_S);addOutline(root);
   return {root,upper,head,legs,arms,hy:HY,moO,cheeks,eyeM,mouth};
 }
-function addOutline(root){const om=new THREE.MeshBasicMaterial({color:'#4a2f3c',side:THREE.BackSide});const ms=[];root.traverse(o=>{if(o.isMesh&&o.geometry){const g=o.geometry.parameters||{},ty=o.geometry.type;if((ty==='SphereGeometry'&&g.radius>=.1)||(ty==='CylinderGeometry'&&Math.max(g.radiusTop,g.radiusBottom)>=.09&&g.height>=.1))ms.push(o)}});
-  for(const m of ms){const ol=new THREE.Mesh(m.geometry,om);ol.scale.setScalar(1.055);ol.castShadow=false;m.add(ol)}}
+function addOutline(root){const om=new THREE.MeshBasicMaterial({color:'#5a3a48',side:THREE.BackSide});const ms=[];root.traverse(o=>{if(o.isMesh&&o.geometry){const g=o.geometry.parameters||{},ty=o.geometry.type;if((ty==='SphereGeometry'&&g.radius>=.1)||(ty==='CylinderGeometry'&&Math.max(g.radiusTop,g.radiusBottom)>=.09&&g.height>=.1))ms.push(o)}});
+  for(const m of ms){const ol=new THREE.Mesh(m.geometry,om);ol.scale.setScalar(1.045);ol.castShadow=false;m.add(ol)}}
 function poseHiker(h,s){
   const sw=s.sw||0;
   h.legs[0].rotation.x=s.sit?-1.4:s.air?-.55:sw*.85;h.legs[1].rotation.x=s.sit?-1.4:s.air?.35:-sw*.85;
@@ -1558,7 +1558,7 @@ function tickPreview(dt){if(!pv||!pv.hk)return;pv.hk.root.rotation.y+=dt*.7;pv.h
   poseHiker(pv.hk,{sw:Math.sin(gt*3)*.15,t:gt});pv.r.render(pv.sc,pv.cam)}
 
 /* ---------- HUD ---------- */
-function panel(x,y,w,h){ctx.fillStyle='rgba(66,52,104,.62)';rr(x,y,w,h,16);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=2;ctx.stroke()}
+function panel(x,y,w,h){ctx.fillStyle='rgba(58,44,96,.84)';rr(x,y,w,h,16);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=2;ctx.stroke()}
 function bar(x,y,w,h,f,c,bg){ctx.fillStyle=bg||'rgba(255,255,255,.2)';rr(x,y,w,h,h/2);ctx.fill();if(f>0){ctx.fillStyle=c;rr(x,y,Math.max(h,w*Math.min(1,f)),h,h/2);ctx.fill()}}
 function txt(s,x,y,size,color,align,bold){ctx.font=`${bold?'bold ':''}${size}px ${EMOJI}`;ctx.fillStyle=color||'#fff';ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(s,x,y)}
 function drawHUD(R){
