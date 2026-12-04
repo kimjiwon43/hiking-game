@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>산행 - 한국 국립공원 등산 게임</title>
+<meta name="description" content="한 걸음씩 오르고, 쉼터에서 라면 먹고, 동물도 만나는 국립공원 등산 게임. 설치 없이 브라우저에서 바로, 진행은 자동 저장돼요.">
+<meta property="og:type" content="website"><meta property="og:title" content="산행 - 국립공원 등산 게임"><meta property="og:description" content="한 걸음씩 오르고, 쉼터에서 라면 먹고, 동물도 만나요. 브라우저에서 바로 · 무료"><meta property="og:image" content="https://kimjiwon43.github.io/hiking-game/og.jpg"><meta property="og:url" content="https://kimjiwon43.github.io/hiking-game/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="산행 - 국립공원 등산 게임"><meta name="twitter:image" content="https://kimjiwon43.github.io/hiking-game/og.jpg">
+<meta name="theme-color" content="#ffcf8a">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;background:#10181f;overflow:hidden;font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#fff;user-select:none;-webkit-user-select:none}
@@ -399,7 +403,14 @@ const SAVE_KEY='sanhaeng_save_v1';
 function defSave(){return {money:5000,tickets:0,points:0,owned:{},codex:{},clears:{},miles:{},wardrobe:{},outfit:defOutfit()}}
 let save=(()=>{try{const s=Object.assign(defSave(),JSON.parse(localStorage.getItem(SAVE_KEY))||{});s.outfit=Object.assign(defOutfit(),s.outfit);s.wardrobe=s.wardrobe||{};return s}catch(e){return defSave()}})();
 const cOwned=c=>!c.price||!!save.wardrobe[c.id];
-function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save))}catch(e){}}
+let storageOk=true;
+function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));storageOk=true}catch(e){storageOk=false}}
+// 자동 저장: 주기 저장 + 창을 닫거나 숨길 때 + 종료 직전
+setInterval(()=>{try{persist()}catch(e){}},4000);
+addEventListener('pagehide',()=>persist());addEventListener('beforeunload',()=>persist());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)persist()});
+function saveCode(){try{return btoa(unescape(encodeURIComponent(JSON.stringify(save))))}catch(e){return ''}}
+function loadCode(c){try{const s=JSON.parse(decodeURIComponent(escape(atob(c.trim()))));if(typeof s.money!=='number'||!s.outfit)throw 0;save=Object.assign(defSave(),s);save.outfit=Object.assign(defOutfit(),save.outfit);save.wardrobe=save.wardrobe||{};persist();return true}catch(e){return false}}
 const has=id=>!!save.owned[id];
 
 /* ---------- 사운드 ---------- */
@@ -1752,10 +1763,12 @@ function helpTab(){return `<div class="help">
 <p>🪨 바위·🪵 쓰러진 통나무·🌿 가시덤불(점프로 넘기) · 💧 웅덩이·눈구덩이(느려지고 체력 소모) · 🪨 굴러오는 바위(중·상 코스, 경고 후 내려와요) · ☄ 낙석 · 미끄러운 구간. 난이도 <b>하/중/상</b>은 코스 길이, 경사, 위험 빈도, 보상 배율이 달라요.</p>
 <h4>🗻 산 정보</h4>
 <p>봄 — 북한산·변산반도·월출산·소백산·지리산 / 여름 — 계룡산·주왕산·한려해상·가야산·월악산 / 가을 — 내장산·무등산·속리산·치악산·설악산 / 겨울 — 태백산·경주·오대산·덕유산·한라산 (계절마다 5곳, 난이도 ★1~5) — 모두 한국의 국립공원이에요. (고도·코스 길이는 게임용 설정)</p>
+<h4>💾 저장</h4><p>진행 상황(돈·장비·옷·도감·클리어 기록)은 <b>자동으로 저장</b>돼요. 4초마다, 그리고 창을 닫거나 컴퓨터를 꺼도 그 직전에 저장돼요. 다음에 같은 주소로 들어오면 이어서 할 수 있어요. ${storageOk?'':'<b style="color:#c62828">⚠ 지금 브라우저에서는 저장이 막혀 있어요(시크릿 모드 등). 아래 저장 코드를 꼭 복사해 두세요.</b>'} 브라우저 기록을 지우거나 다른 기기에서 하려면 <b>저장 코드</b>로 옮길 수 있어요.</p><div class="mb"><button class="btn" data-bk="out">📋 저장 코드 복사</button> <button class="btn" data-bk="in">📥 저장 코드 불러오기</button></div><h4>ℹ 안내</h4><p>비공식으로 만든 교육·오락용 게임이에요. 국립공원 이름은 실제를 따랐고, 브랜드·고도·코스는 모두 게임용 가상 설정이에요.</p>
 <div class="mb"><button class="btn alt" data-reset="1">저장 데이터 초기화</button></div></div>`}
 
 menu.addEventListener('click',e=>{
-  const t=e.target.closest('[data-tab],[data-season],[data-start],[data-buy],[data-reset],[data-cat],[data-ceq],[data-cbuy],[data-ctry],[data-sf]');if(!t)return;
+  const t=e.target.closest('[data-tab],[data-season],[data-start],[data-buy],[data-reset],[data-cat],[data-ceq],[data-cbuy],[data-ctry],[data-sf],[data-bk]');if(!t)return;
+  if(t.dataset.bk){if(t.dataset.bk==='out'){const c=saveCode();(navigator.clipboard?navigator.clipboard.writeText(c).then(()=>alert('저장 코드를 복사했어요! 메모장 등에 붙여넣어 보관하세요.'),()=>prompt('이 코드를 복사해서 보관하세요',c)):Promise.reject()).catch?.(()=>prompt('이 코드를 복사해서 보관하세요',c))}else{const c=prompt('저장 코드를 붙여넣으세요');if(c){if(loadCode(c)){alert('불러왔어요!');renderMenu()}else alert('올바른 저장 코드가 아니에요.')}}return}
   if(t.dataset.sf){ui.sf=t.dataset.sf;renderMenu()}
   else if(t.dataset.cat){ui.cat=t.dataset.cat;renderMenu()}
   else if(t.dataset.ceq){save.outfit[ui.cat]=t.dataset.ceq;if(ui.try)delete ui.try[ui.cat];persist();renderMenu()}
